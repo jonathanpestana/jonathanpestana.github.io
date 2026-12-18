@@ -677,16 +677,9 @@ nav a:hover,
     0 1px 2px #5478d577,
     0 14px 32px #4566ae20;
 }
-.scrolled header {
-  background: linear-gradient(var(--paper), transparent);
-}
 .scrolled header .glass {
   background-color: var(--header);
   backdrop-filter: var(--lens, blur(0px)) blur(18px) saturate(145%);
-}
-.scrolled nav a[aria-current] {
-  background: var(--chip);
-  color: var(--blue);
 }
 .tools button:active,
 .cta:active,
@@ -701,15 +694,13 @@ nav a:active {
     border-color: var(--sub);
   }
 }
-main.wrap {
-  position: relative;
-}
 main.wrap:before {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: -1;
-  inset: 24% -6% 7%;
+  inset: 21% 0 0;
+  mask-image: linear-gradient(transparent, black 13%, black 85%, transparent);
   background:
     radial-gradient(ellipse 42% 25% at 5% 26%, var(--spot), transparent),
     radial-gradient(ellipse 36% 30% at 93% 54%, var(--halo), transparent),
@@ -731,4 +722,138 @@ main.wrap:before {
     inset -1px -2px 4px #699fff50,
     inset 0 -8px 18px #166aff22,
     0 14px 36px #0003;
+}
+/* A feathered scroll edge keeps text from crossing the monogram. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  backdrop-filter: blur(21px) saturate(135%);
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  mask-image: linear-gradient(black 0 58%, transparent);
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.scrolled header::before {
+  opacity: 1;
+}
+nav a {
+  position: relative;
+  isolation: isolate;
+}
+nav a[aria-current] {
+  color: var(--blue);
+  background: none;
+}
+nav a:not([aria-current]):hover {
+  background: #8cabdc18;
+}
+.selection {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(165deg, #ffffffa8, #d2e3ff57 62%, #ffffff76), #6898da16;
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 -1px 2px #aec8f590,
+    0 1px 4px #1735771f;
+}
+[data-theme="dark"] .selection {
+  background: linear-gradient(165deg, #f2faff32, #d4eaff15 62%, #ffffff24);
+  box-shadow:
+    inset 0 1px 1px #ffffff60,
+    inset 0 -1px 1px #a0d5ff38,
+    0 2px 6px #0002;
+}
+@media (prefers-reduced-motion: reduce) {
+  header::before {
+    transition: none;
+  }
+}
+:root {
+  --tint: #ffffff36;
+}
+[data-theme="dark"] {
+  --tint: #06215a45;
+}
+:is(.card, .tools, .status, .cta) {
+  position: relative;
+  isolation: isolate;
+}
+:is(
+  nav.glass,
+  .tools.glass,
+  .card,
+  .status,
+  .cta.glass,
+  .selection,
+  .scrolled header .glass
+) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 6px 18px #07195217;
+}
+.surface svg {
+  width: auto;
+  height: auto;
+}
+.selection {
+  --tint: #93bfff4a;
+}
+.primary .surface {
+  --tint: transparent;
+  z-index: -1;
+}
+header:before {
+  backdrop-filter: blur(6px);
+  background: linear-gradient(
+    to right,
+    var(--header) 14%,
+    transparent 32%,
+    transparent 70%,
+    var(--header)
+  );
+}
+.scrolled header .glass {
+  --tint: color-mix(in srgb, var(--paper) 58%, transparent);
+}
+nav.open {
+  --tint: var(--header) !important;
+}
+.card .surface {
+  --tint: color-mix(in srgb, var(--paper) 36%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .surface {
+    display: none;
+  }
+  .glass,
+  .card {
+    background-color: var(--paper) !important;
+  }
+}
+@media (max-width: 767px) {
+  nav.open {
+    background: var(--header) !important;
+    border-radius: 28px;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(nav.glass, .tools.glass, .status, .cta.glass, .card) {
+    background: var(--paper) !important;
+  }
+  .selection {
+    background: var(--chip) !important;
+  }
 }

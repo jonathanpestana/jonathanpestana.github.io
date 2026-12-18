@@ -1,4 +1,4 @@
-import { useGlass } from "./glass";
+import { Surface } from "./Surface";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -25,7 +25,6 @@ const git = "https://github.com/jonathanpestana",
   email = "jhoo.alves@hotmail.com";
 const ids = ["inicio", "experiencia", "projetos", "contato"];
 function App() {
-  useGlass();
   const [en, lang] = useState(localStorage.lang === "en");
   const [dark, theme] = useState(
     localStorage.theme
@@ -49,33 +48,47 @@ function App() {
     localStorage.theme = dark ? "dark" : "light";
   }, [dark]);
   useEffect(() => {
+    const root = document.documentElement;
+    const sections = ids.map((id) => document.getElementById(id)!);
+    let stops: number[] = [],
+      bottom = 0,
+      current = -1;
     function update() {
-      document.documentElement.classList.toggle(
-        "scrolled",
-        window.scrollY > 40,
-      );
-      activate(
-        window.scrollY + innerHeight >=
-          document.documentElement.scrollHeight - 4
+      const y = window.scrollY;
+      const next =
+        y >= bottom
           ? 3
-          : Math.max(
-              0,
-              ids.filter(
-                (id) =>
-                  document.getElementById(id)!.getBoundingClientRect().top <
-                  innerHeight * 0.36,
-              ).length - 1,
-            ),
-      );
+          : Math.max(0, stops.filter((top) => top <= y).length - 1);
+      root.classList.toggle("scrolled", y > 40);
+      if (next !== current) {
+        current = next;
+        activate(next);
+      }
     }
+    function measure() {
+      stops = sections.map(
+        (section) =>
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          innerHeight * 0.36,
+      );
+      bottom = root.scrollHeight - innerHeight - 4;
+      update();
+    }
+    const sizes = new ResizeObserver(measure);
+    [document.body, ...sections].forEach((el) => sizes.observe(el));
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") menu(false);
     }
-    update();
-    window.addEventListener("scroll", update);
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("keydown", escape);
     return () => {
       window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", measure);
+      sizes.disconnect();
+      root.classList.remove("scrolled");
       window.removeEventListener("keydown", escape);
     };
   }, []);
@@ -129,6 +142,7 @@ function App() {
             <span className="sr-only">Jonathan Pestana</span>
           </a>
           <nav className={"glass flex " + (open ? "open" : "")}>
+            <Surface panel={open} />
             {labels.map((x, i) => (
               <a
                 key={i}
@@ -136,11 +150,26 @@ function App() {
                 href={"#" + ids[i]}
                 onClick={() => menu(false)}
               >
-                {x}
+                {active === i && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="selection"
+                    layoutId="active-tab"
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 450, damping: 33 }
+                    }
+                  >
+                    <Surface tab />
+                  </motion.span>
+                )}
+                <span className="relative">{x}</span>
               </a>
             ))}
           </nav>
           <div className="tools glass flex items-center">
+            <Surface />
             <button
               onClick={() => lang(!en)}
               aria-label={l("Switch to English", "Mudar para português")}
@@ -172,6 +201,7 @@ function App() {
         <section id="inicio" className="hero">
           <div>
             <span className="glass status">
+              <Surface />
               <i />
               {l("Disponível para trabalhar", "Available for work")}
             </span>
@@ -190,9 +220,11 @@ function App() {
             </p>
             <div className="actions">
               <a className="cta primary" href="#experiencia">
+                <Surface />
                 {l("Ver experiência", "View experience")}
               </a>
               <a className="cta glass" href={git}>
+                <Surface />
                 GitHub <ArrowUpRight />
               </a>
             </div>
@@ -220,6 +252,7 @@ function App() {
             {roles.map(({ icon: Icon, name, date, text, tags }) => (
               <article key={name}>
                 <div className="card">
+                  <Surface card />
                   <div className="flex items-center gap-3">
                     <Icon />
                     <h3>{name}</h3>
@@ -252,6 +285,7 @@ function App() {
                 whileHover={reduced ? {} : { y: -4 }}
                 className="card project"
               >
+                <Surface card />
                 <div className="flex items-center justify-between">
                   <strong>{name}</strong>
                   {i ? <Smartphone /> : <ShieldCheck />}
@@ -269,6 +303,7 @@ function App() {
         <section>
           <h2>{l("Formação e idiomas", "Education and languages")}</h2>
           <div className="card education grid md:grid-cols-3 gap-6">
+            <Surface card />
             <div>
               <strong>Trybe · 2022–2023</strong>
               <p>{l("Desenvolvimento Web", "Web Development")}</p>
@@ -300,6 +335,7 @@ function App() {
           </p>
           <div className="actions">
             <a className="cta primary" href={"mailto:" + email}>
+              <Surface />
               <Mail />
               {email}
             </a>
@@ -316,9 +352,11 @@ function App() {
                 }
               }}
             >
+              <Surface />
               {copied ? <Check /> : <Copy />}
             </button>
             <a className="cta glass" href={linkedin}>
+              <Surface />
               LinkedIn <ArrowUpRight />
             </a>
             <a
@@ -328,6 +366,7 @@ function App() {
                 en ? "/Jonathan-Pestana-EN.pdf" : "/Jonathan-Pestana-PT.pdf"
               }
             >
+              <Surface />
               {l("Currículo", "Resume")}
               <Download />
             </a>
