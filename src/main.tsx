@@ -1,0 +1,10 @@
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { App } from "./App";
+import "@fontsource-variable/manrope";
+import "./styles/globals.css";
+const root = document.getElementById("root")!;
+const en = location.pathname.startsWith("/en/");
+document.documentElement.lang = en ? "en" : "pt-BR";
+const app = <App en={en} />;
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

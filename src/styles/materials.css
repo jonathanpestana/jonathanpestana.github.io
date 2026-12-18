@@ -1,0 +1,114 @@
+.glass,
+.card {
+  border: 1px solid var(--rim);
+  background: linear-gradient(145deg, #fff2, transparent 54%), var(--glass);
+  box-shadow:
+    inset 0 1px 1px var(--rim),
+    inset 0 -1px 2px #719af42b,
+    0 5px 16px var(--shadow);
+}
+.glass {
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.card {
+  background:
+    linear-gradient(135deg, #ffffff20, transparent 65%),
+    color-mix(in srgb, var(--paper) 62%, transparent);
+  box-shadow:
+    inset 0 1px 1px var(--rim),
+    0 10px 28px var(--shadow);
+}
+.scrolled header .glass,
+nav.glass.open {
+  background-color: var(--header);
+}
+.status {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.timeline .card {
+  height: auto;
+}
+.cta.primary {
+  color: white;
+  background:
+    radial-gradient(ellipse 55% 52% at 28% -13%, #76daff, transparent),
+    linear-gradient(#128bff, #003fff 50%, #0923e8);
+  box-shadow:
+    inset 0 2px 3px #94eaff,
+    inset 0 -2px 5px #6888ff,
+    inset 0 0 9px #fff5,
+    0 7px 20px #005eff35;
+}
+[data-theme="dark"] .cta.primary {
+  box-shadow:
+    inset 0 2px 3px white,
+    inset 0 -4px 10px #95c8ff93,
+    0 7px 20px #005eff44;
+}
+/* A feathered scroll edge keeps text from crossing the monogram. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -24px;
+  backdrop-filter: blur(7px);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  mask-image: linear-gradient(black 0 58%, transparent);
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.scrolled header::before {
+  opacity: 1;
+}
+nav a {
+  position: relative;
+  isolation: isolate;
+}
+nav a[aria-current] {
+  color: var(--blue);
+  background: none;
+}
+nav a:not([aria-current]):hover {
+  background: #8cabdc18;
+}
+.selection {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(165deg, #ffffffa8, #d2e3ff57 62%, #ffffff76), #6898da16;
+  box-shadow:
+    inset 0 1px 1px white,
+    inset 0 -1px 2px #aec8f590,
+    0 1px 4px #1735771f;
+}
+[data-theme="dark"] .selection {
+  background: linear-gradient(165deg, #f2faff32, #d4eaff15 62%, #ffffff24);
+  box-shadow:
+    inset 0 1px 1px #ffffff60,
+    inset 0 -1px 1px #a0d5ff38,
+    0 2px 6px #0002;
+}
+@media (prefers-reduced-motion: reduce) {
+  header::before {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass,
+  .card,
+  .scrolled header .glass,
+  nav.glass.open,
+  header::before {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--sub);
+  }
+  nav .selection {
+    background: var(--chip);
+  }
+}
