@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build && vite build --ssr src/App.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
@@ -13,15 +15,22 @@
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "vaso": "1.1.5"
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "lighthouse": "^13.9.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^6.4.6"
-  }
+  },
+  "packageManager": "pnpm@11.25.0"
 }

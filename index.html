@@ -1,25 +1,19 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jonathan Pestana | Flutter & Support Engineering</title>
-    <meta
-      name="description"
-      content="Jonathan Pestana — desenvolvimento mobile com Flutter e Dart e suporte técnico na CloudWalk, InfinitePay e JIM.com."
-    />
-    <meta
-      property="og:title"
-      content="Jonathan Pestana | Flutter & Support Engineering"
-    />
-    <meta
-      property="og:image"
-      content="https://jonathanpestana.github.io/social.png"
-    />
-    <link rel="icon" href="/jp.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Pestana</title>
+<link rel="icon" href="/jp.svg">
+<script>
+  let preference, language
+  try {preference=localStorage.theme;language=localStorage.lang} catch {}
+  if(location.pathname==="/" && !location.hash && !location.search && (language==="en" || (!language && navigator.language.startsWith("en"))))location.replace("/en/")
+  document.documentElement.dataset.theme=preference || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>
