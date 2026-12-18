@@ -881,3 +881,9 @@ nav.open {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Keep foreground controls legible even when WebKit skips masked blur. */
+.scrolled header:has(.native-glass)::before {
+  background: var(--paper);
+  mask-image: linear-gradient(black 0 65%, transparent);
+}
