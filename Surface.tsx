@@ -1,8 +1,18 @@
 import { memo } from "react";
 import { Vaso } from "vaso";
 
+// Vaso copies the page when SVG backdrop filters are unavailable.
+// Avoid rendering a second copy of the foreground inside the lens.
+const directRefraction =
+  /Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent) &&
+  !/Firefox\/|FxiOS|CriOS|EdgiOS/.test(navigator.userAgent) &&
+  CSS.supports("backdrop-filter", "url(#a)");
+
 export const Surface = memo<{ card?: boolean; tab?: boolean; panel?: boolean }>(
   function Surface({ card = false, tab = false, panel = false }) {
+    if (!directRefraction) {
+      return <div className="surface native-glass" aria-hidden="true" />;
+    }
     const radius = card || panel ? 28 : 999;
     return (
       <div className="surface" aria-hidden="true">
