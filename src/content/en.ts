@@ -41,7 +41,9 @@ export default {
   contactText:
     "I’m available immediately for mobile development and technical support roles. I’m based in Miracema, Brazil, and open to remote work or local hybrid and on-site positions.",
   copy: "Copy email",
-  resume: "Download résumé",
+  resume: "Download Resume",
+  flutterResume: "Flutter development",
+  supportResume: "Technical support",
   top: "Back to top",
   locale: "en",
   navigation: "Main navigation",

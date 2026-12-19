@@ -7,6 +7,8 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     for (const path of ["/", "/en/"]) {
       await page.goto(path);
+      const label = path === "/en/" ? "Download Resume" : "Baixar currículo";
+      await expect(page.locator(".resume summary")).toHaveText([label, label]);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator("h1")).toHaveText("Jonathan Pestana");
       await expect(page.locator(".project")).toHaveCount(3);
@@ -51,11 +53,23 @@ test("Theme, locale, CV and social links", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   for (const code of ["EN", "PT"]) {
-    const download = page.waitForEvent("download");
-    await page.locator(".hero [download]").click();
-    expect((await download).suggestedFilename()).toBe(
-      "Jonathan-Pestana-" + code + ".pdf",
-    );
+    for (const section of [".hero", "#contato"]) {
+      const menu = page.locator(section + " .resume");
+      for (const [index, role] of [
+        "Flutter",
+        code === "EN" ? "Support" : "Suporte",
+      ].entries()) {
+        await menu.locator("summary").click();
+        const download = page.waitForEvent("download");
+        await menu.locator("a").nth(index).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe(
+          "Jonathan-Pestana-" + role + "-" + code + ".pdf",
+        );
+        expect(await file.failure()).toBeNull();
+        await expect(menu.locator(".resume-options")).toBeHidden();
+      }
+    }
     await page.locator(".tools a").click();
   }
   expect(
@@ -110,4 +124,26 @@ test("Static markup without JavaScript", async ({ browser }) => {
   );
   await expect(page.locator(".timeline .card").first()).toBeVisible();
   await page.close();
+});
+
+test("Résumé menu keyboard and narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  for (const section of [".hero", "#contato"]) {
+    const menu = page.locator(section + " .resume");
+    const trigger = menu.locator("summary");
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const link = menu.getByRole("link", { name: "Desenvolvimento Flutter" });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(link).toBeHidden();
+    await trigger.click();
+    await expect(link).toBeVisible();
+    await page.mouse.click(5, 300);
+    await expect(link).toBeHidden();
+  }
 });

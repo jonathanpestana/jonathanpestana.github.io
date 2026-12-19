@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./motion.css";
 @import "./materials.css";
+@import "./resume.css";
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 105px;

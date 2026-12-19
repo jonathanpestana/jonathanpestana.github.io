@@ -42,6 +42,8 @@ export default {
     "Tenho disponibilidade imediata para atuar em desenvolvimento mobile ou suporte técnico. Moro em Miracema, RJ, e aceito trabalho remoto ou vagas híbridas e presenciais na região.",
   copy: "Copiar e-mail",
   resume: "Baixar currículo",
+  flutterResume: "Desenvolvimento Flutter",
+  supportResume: "Suporte técnico",
   top: "Voltar ao topo",
   locale: "pt-BR",
   navigation: "Navegação principal",
