@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import type { Props } from "../content/profile";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
@@ -15,6 +16,7 @@ export function Highlights({ t }: Props) {
             whileHover={reduced ? {} : { y: -4 }}
             className="card project"
           >
+            <GlassSurface />
             <div className="flex items-center justify-between">
               <strong>{name}</strong>
               <Icon aria-hidden="true" />

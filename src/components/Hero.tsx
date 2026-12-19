@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import type { Props } from "../content/profile";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { useReducedMotion } from "motion/react";
@@ -9,6 +10,7 @@ export function Hero({ t }: Props) {
     <section id="inicio" className="hero">
       <div className="hero-copy">
         <span className="glass status">
+          <GlassSurface />
           <i />
           {t.available}
         </span>
@@ -17,6 +19,7 @@ export function Hero({ t }: Props) {
         <p className="intro">{t.intro}</p>
         <div className="actions">
           <a className="cta primary" href="#experiencia">
+            <GlassSurface />
             {t.experience}
           </a>
           <Resume t={t} />

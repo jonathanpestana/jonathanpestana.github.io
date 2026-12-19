@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import type { Props } from "../content/profile";
 import { motion } from "motion/react";
 import { career } from "../content/profile";
@@ -30,6 +31,7 @@ export function Timeline({ t }: Props) {
                 className="card"
                 whileHover={reduced ? {} : { y: -4 }}
               >
+                <GlassSurface />
                 <div className="flex items-center justify-between gap-3">
                   <h3>{name}</h3>
                   <Icon className="shrink-0" aria-hidden="true" />

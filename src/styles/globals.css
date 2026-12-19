@@ -72,7 +72,7 @@ nav,
 .tools,
 .cta,
 .status {
-  border-radius: 99px;
+  border-radius: var(--glass-radius, 99px);
 }
 nav {
   position: absolute;
@@ -181,7 +181,6 @@ h1 {
 }
 .cta:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px #2376ff40;
 }
 .art {
   position: relative;
@@ -237,7 +236,8 @@ h2 {
   color: var(--blue);
 }
 .card {
-  border-radius: 28px;
+  --glass-radius: 28px;
+  border-radius: var(--glass-radius);
   padding: 32px;
   height: 100%;
 }
@@ -350,8 +350,7 @@ footer {
     flex-direction: column;
     top: 70px;
     width: 100%;
-    background: var(--header);
-    border-radius: 26px;
+    --glass-radius: 26px;
   }
   .hero {
     display: flex;

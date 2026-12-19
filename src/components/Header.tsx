@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -48,6 +49,7 @@ export function Header({ t }: Props) {
           aria-label={t.navigation}
           className={"glass flex " + (open ? "open" : "")}
         >
+          <GlassSurface />
           {ids.map((id, i) => (
             <a
               href={"#" + id}
@@ -65,13 +67,16 @@ export function Header({ t }: Props) {
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 450, damping: 33 }
                   }
-                ></motion.span>
+                >
+                  <GlassSurface />
+                </motion.span>
               )}
               <span className="relative">{t.nav[id]}</span>
             </a>
           ))}
         </nav>
         <div className="tools glass flex items-center">
+          <GlassSurface />
           <a
             href={en ? "/" : "/en/"}
             aria-label={(en ? "PT — " : "EN — ") + t.language}

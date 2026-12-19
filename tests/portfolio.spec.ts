@@ -147,3 +147,31 @@ test("Résumé menu keyboard and narrow viewport", async ({ page }) => {
     await expect(link).toBeHidden();
   }
 });
+
+test("Glass follows the pointer within each surface and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const surfaces = page.locator(".glass, .cta, .card, .selection");
+  expect(
+    await surfaces.evaluateAll((nodes) =>
+      nodes.every((node) => {
+        const lens = node.querySelector(":scope > .optics");
+        return (
+          lens &&
+          getComputedStyle(lens).overflow === "hidden" &&
+          getComputedStyle(lens).pointerEvents === "none" &&
+          getComputedStyle(lens, "::before").borderImageSource.includes("edge-")
+        );
+      }),
+    ),
+  ).toBe(true);
+  const copy = page.getByRole("button", { name: "Copiar e-mail" });
+  const lens = copy.locator(".optics");
+  await copy.hover();
+  await expect(lens).toHaveAttribute("style", /--x:/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() => lens.evaluate((el) => getComputedStyle(el, "::after").content))
+    .toBe("none");
+});

@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import type { Props } from "../content/profile";
 import { ArrowUpRight, Copy, Check, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -16,6 +17,7 @@ export function Contact({ t }: Props) {
       <p>{t.contactText}</p>
       <div className="actions">
         <a className="cta primary" href={"mailto:" + email}>
+          <GlassSurface />
           <Mail />
           {email}
         </a>
@@ -31,9 +33,11 @@ export function Contact({ t }: Props) {
             }
           }}
         >
+          <GlassSurface />
           {copied ? <Check /> : <Copy />}
         </button>
         <a className="cta glass" href={linkedin}>
+          <GlassSurface />
           LinkedIn <ArrowUpRight />
         </a>
         <Resume t={t} />

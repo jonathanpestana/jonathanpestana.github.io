@@ -3,14 +3,18 @@
   --sub: #394967;
   --blue: #064ed8;
   --paper: #f4f8ff;
-  --glass: #ffffff60;
+  --glass-edge: url("/edge-0.png");
+  --glass-center: #f0f8ff57;
+  --glass-tint: #ffffffd9;
+  --glass-light: #fff9;
+  --glass-active: #98ceffa1;
   --rim: #ffffffdf;
-  --shadow: #4760ac1c;
+  --shadow: #2849912a;
   --spot: #b0d9ff;
   --halo: #d6d5ff;
   --chip: #e2edff;
   --line: #86b4ff;
-  --header: #f6faffcc;
+  --header: #f1f7ffef;
   --glow: #489aff75;
 }
 :root[data-theme="dark"] {
@@ -19,13 +23,17 @@
   --sub: #c4d4ef;
   --blue: #80dfff;
   --paper: #030b22;
-  --glass: #17346452;
+  --glass-edge: url("/edge-1.png");
+  --glass-center: #081e4354;
+  --glass-tint: #7dcfff40;
+  --glass-light: #7bd5ff43;
+  --glass-active: #2082dc47;
   --rim: #91ccff4f;
-  --shadow: #00052155;
+  --shadow: #00031854;
   --spot: #0142a4;
   --halo: #11276b;
   --chip: #173569;
   --line: #279eff;
-  --header: #050e29db;
+  --header: #04102af2;
   --glow: #00c8ffab;
 }

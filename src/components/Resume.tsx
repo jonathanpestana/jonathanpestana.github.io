@@ -1,3 +1,4 @@
+import { GlassSurface } from "./GlassSurface";
 import { ChevronDown, Download, Headphones, Smartphone } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Props } from "../content/profile";
@@ -81,10 +82,12 @@ export function Resume({ t }: Props) {
       }}
     >
       <summary className="cta glass">
+        <GlassSurface />
         {t.resume}
         <ChevronDown aria-hidden="true" />
       </summary>
       <div className="glass resume-options">
+        <GlassSurface />
         {options.map(({ label, icon: Icon, file }) => (
           <a
             key={file}

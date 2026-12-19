@@ -1,3 +1,4 @@
+import { useGlassLight } from "./hooks/useGlassLight";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Highlights } from "./components/Highlights";
@@ -9,6 +10,7 @@ import { Footer } from "./components/Footer";
 import pt from "./content/pt-BR";
 import english from "./content/en";
 export function App({ en }: { en: boolean }) {
+  useGlassLight();
   const t = en ? english : pt;
   return (
     <>

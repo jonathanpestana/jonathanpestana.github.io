@@ -29,11 +29,13 @@ The test suite starts a preview server on port 4292. Run the build first. Playwr
 - React, TypeScript and Vite generate two static HTML pages. React hydrates them for interaction.
 - `src/content` holds translations and shared professional data. Update both languages together.
 - `src/components` contains the page sections. Hooks in `src/hooks` manage theme, navigation and scroll progress.
-- `src/styles` defines theme tokens, frosted surfaces, responsive layout and motion. CSS handles glass without duplicating page content. Motion tracks scroll progress and animates navigation.
+- `src/styles` defines theme tokens, glass surfaces, responsive layout and motion. CSS handles glass without duplicating page content. Motion tracks scroll progress and animates navigation.
 - `scripts/prerender.mjs` adds localized metadata, structured data, alternate URLs, sitemap and robots files. The public origin is defined in this script.
-- `public` contains the Flutter artwork, logo, social preview and both PDFs.
+- `public` contains the Flutter artwork, logo, social preview and résumé PDFs.
 
 ## Accessibility and performance
+
+The glass edges use two precomputed textures adapted from [Liqui](https://github.com/leefanv/liqui-design) 0.8.0 ([MIT license](public/Liqui-LICENSE.txt)). The light and dark textures use 64-pixel corner slices. CSS scales them to fit the surface. Only the light under the pointer moves, without recalculating refraction or cloning the page during scrolling.
 
 The site respects reduced motion, reduced transparency and increased contrast. Verify keyboard navigation and Safari on a physical device alongside automated checks. Run Lighthouse against the production preview, using its URL in place of the example below.
 
