@@ -2,7 +2,7 @@
 
 [Portfolio](https://jonathanpestana.github.io/) · [English](https://jonathanpestana.github.io/en/)
 
-A bilingual portfolio about my transition from technical support to mobile development at CloudWalk. It covers my work on InfinitePay onboarding and the launch of JIM.com.
+A bilingual portfolio about my transition from technical support to mobile development at CloudWalk. It covers my work on InfinitePay onboarding and the launch of Jim for the U.S. market.
 
 ## Development
 

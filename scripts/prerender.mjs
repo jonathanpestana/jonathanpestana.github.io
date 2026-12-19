@@ -29,8 +29,8 @@ for (const path of ["", "en/"]) {
       ? "Flutter Developer &amp; Support Engineer"
       : "Desenvolvedor Flutter, Dart e Suporte Técnico");
   const description = en
-    ? "Flutter and Dart developer with experience at CloudWalk on InfinitePay and JIM.com. Android, iOS, technical support and incident investigation."
-    : "Desenvolvedor Flutter e Dart com experiência na CloudWalk, InfinitePay e JIM.com. Desenvolvimento Android e iOS, suporte técnico e investigação de incidentes.";
+    ? "Flutter and Dart developer with experience at CloudWalk on InfinitePay and Jim, an app for the U.S. market. Android, iOS and technical support."
+    : "Desenvolvedor Flutter e Dart com experiência na CloudWalk. Atuei na InfinitePay e no Jim, aplicativo voltado ao mercado dos Estados Unidos.";
   const head = `<title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${base + path}">

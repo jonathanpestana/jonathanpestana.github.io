@@ -65,7 +65,7 @@ export function projects(t: Copybook) {
     },
     {
       id: "jim",
-      name: "JIM.com",
+      name: "Jim",
       topic: t.jim,
       text: t.jimText,
       url: "https://www.instagram.com/chatwithjim/",

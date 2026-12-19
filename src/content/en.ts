@@ -11,7 +11,7 @@ export default {
   incidents: "Incident management",
   mobileDate: "Sep 2024 — May 2026",
   mobileText:
-    "After an internal selection process, I built Android and iOS features for InfinitePay and JIM.com. I fixed production bugs and wrote unit and end-to-end tests.",
+    "After an internal selection process, I built Android and iOS features for InfinitePay and Jim. I fixed production bugs and wrote unit and end-to-end tests.",
   cpf: "Individual onboarding (CPF)",
   cpfText:
     "I was the sole mobile developer on the new CPF sign-up flow, working with backend engineers, a designer and a QA specialist. In comparative tests, sign-up was faster and more people completed it. Based on those results, the team approved and launched the new flow.",
@@ -20,7 +20,7 @@ export default {
     "I worked with another mobile developer and the onboarding team to build the new business account sign-up flow. Positive test results led the team to approve the new flow and release it to production.",
   jim: "Building and launching the app",
   jimText:
-    "I helped build and launch the JIM.com app, developing mobile features with Flutter and Dart.",
+    "I helped build and launch Jim, CloudWalk’s app for the U.S. market. I developed Android and iOS features with Flutter and Dart.",
   language: "Mudar para português",
   light: "Light theme",
   dark: "Dark theme",

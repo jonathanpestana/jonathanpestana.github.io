@@ -11,7 +11,7 @@ export default {
   incidents: "Gestão de incidentes",
   mobileDate: "Set 2024 — Mai 2026",
   mobileText:
-    "Após uma seleção interna na CloudWalk, passei a desenvolver funcionalidades para a InfinitePay e a JIM.com com Flutter e Dart. Corrigi falhas em produção e escrevi testes unitários e de ponta a ponta.",
+    "Após uma seleção interna na CloudWalk, passei a desenvolver funcionalidades em Flutter e Dart para os aplicativos InfinitePay e Jim. Corrigi falhas em produção e escrevi testes unitários e de ponta a ponta.",
   cpf: "Novo cadastro de clientes por CPF",
   cpfText:
     "Fui o único desenvolvedor mobile do novo cadastro por CPF, em parceria com backend, design e QA. Nos testes comparativos, o cadastro ficou mais rápido e mais pessoas o concluíram. Com esses resultados, a equipe aprovou e lançou o novo fluxo.",
@@ -20,7 +20,7 @@ export default {
     "Desenvolvi o novo fluxo de abertura de contas PJ com outro desenvolvedor mobile e a equipe de onboarding. Os resultados positivos dos testes levaram à aprovação do fluxo e à sua entrada em produção.",
   jim: "Desenvolvimento e lançamento do app",
   jimText:
-    "Desenvolvi funcionalidades em Flutter e Dart para a JIM.com durante a criação e o lançamento do aplicativo.",
+    "Participei da criação e do lançamento do Jim, aplicativo da CloudWalk voltado ao mercado dos Estados Unidos. Desenvolvi funcionalidades em Flutter e Dart para Android e iOS.",
   language: "Switch to English",
   light: "Tema claro",
   dark: "Tema escuro",
