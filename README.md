@@ -1,8 +1,10 @@
-# Jonathan Pestana
+# Jonathan Pestana · JP OS
 
-[Portfolio](https://jonathanpestana.github.io/) · [English](https://jonathanpestana.github.io/en/)
+[Portfolio](https://jonathanpestana.github.io/) · [Technical drawing](https://jonathanpestana.github.io/#onda) · [Projects](https://jonathanpestana.github.io/#projetos)
 
-A bilingual portfolio about my transition from technical support to mobile development at CloudWalk. It covers my work on InfinitePay onboarding and the launch of Jim for the U.S. market.
+An interactive portfolio in Brazilian Portuguese. The Industrial Premium design uses a fixed light palette on every device. Native scrolling moves the JP01 phone between the opening scene, a technical drawing and the Eleva Finance demo.
+
+The phone frame is modeled in Blender. Three.js renders the device and light filaments on demand. Visitors with reduced motion or without WebGL 2 can explore the same projects through static scenes and HTML controls. The demos use fictional data.
 
 ## Development
 
@@ -13,38 +15,25 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-## Production preview and verification
+Open [the dev server](http://127.0.0.1:5182/). Run the production checks before pushing.
 
 ```sh
 pnpm lint
 pnpm build
 pnpm test
-pnpm preview
+pnpm start
 ```
 
-The test suite starts a preview server on port 4292. Run the build first. Playwright checks both languages, mobile navigation, keyboard focus, responsive layouts, résumé downloads, clipboard feedback and timeline state. Axe checks both themes. A separate test verifies the English page without JavaScript.
+The tests start a dedicated preview on port 4292. Set `CHROME` to override the Chrome binary and `URL` to test a running site. The production preview runs on [port 4173](http://127.0.0.1:4173/). With it running, use `node tests/final.mjs` to check scroll anchors, `node tests/matrix.mjs` to inspect responsive layouts and `node tests/audit.mjs` to check accessibility.
 
-## Architecture
+## Assets
 
-- React, TypeScript and Vite generate two static HTML pages. React hydrates them for interaction.
-- `src/content` holds translations and shared professional data. Update both languages together.
-- `src/components` contains the page sections. Hooks in `src/hooks` manage theme, navigation and scroll progress.
-- `src/styles` defines theme tokens, glass surfaces, responsive layout and motion. CSS handles glass without duplicating page content. Motion tracks scroll progress and animates navigation.
-- `scripts/prerender.mjs` adds localized metadata, structured data, alternate URLs, sitemap and robots files. The public origin is defined in this script.
-- `public` contains the Flutter artwork, logo, social preview and résumé PDFs.
-
-## Accessibility and performance
-
-The glass edges use two precomputed textures adapted from [Liqui](https://github.com/leefanv/liqui-design) 0.8.0 ([MIT license](public/Liqui-LICENSE.txt)). The light and dark textures use 64-pixel corner slices. CSS scales them to fit the surface. Only the light under the pointer moves, without recalculating refraction or cloning the page during scrolling.
-
-The site respects reduced motion, reduced transparency and increased contrast. Verify keyboard navigation and Safari on a physical device alongside automated checks. Run Lighthouse against the production preview, using its URL in place of the example below.
-
-```sh
-pnpm exec lighthouse http://localhost:4173/ --view
-```
+- `art/JP01.blend` contains the editable phone. Export the meshes to `public/jp01.glb` with the Display object, Panel material and UV mapping intact.
+- `blender -b --factory-startup -P art/phone.py` regenerates and overwrites both model files. Save manual edits first.
+- `src/timeline.ts` defines the camera framing. The stage and shaders render the phone, reflections and wave.
+- `node tests/posters.mjs` regenerates the six fallback images and social preview from the running development server. Rebuild afterward.
+- Fonts are served locally. License notices are in `public/licencas/`.
 
 ## Deployment
 
-The source lives on `main`. Pull requests run lint, the production build and Playwright. Every push to `main` runs the same checks before GitHub Actions uploads `dist/` and deploys it to GitHub Pages. Generated files stay out of Git.
-
-For a manual redeploy, run the **Portfolio** workflow on `main` in GitHub Actions. Keep the Pages source set to **GitHub Actions**. To roll back a change, revert the source commit on `main` and let the workflow publish the verified build.
+The Portfolio workflow verifies changes on pull requests and pushes to main. After checks pass on main, GitHub Actions deploys only `dist/` to GitHub Pages. Former résumé URLs remain available in both languages. The legacy English page redirects to the main portfolio.

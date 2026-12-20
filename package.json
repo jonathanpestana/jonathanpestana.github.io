@@ -1,36 +1,29 @@
 {
-  "name": "jonathan-portfolio",
+  "name": "jp-os",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/App.tsx --outDir .ssr && node scripts/prerender.mjs",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "playwright test"
+    "build": "tsc --noEmit && vite build",
+    "start": "node serve.mjs",
+    "test": "node tests/check.mjs",
+    "format": "prettier --write src index.html serve.mjs tests",
+    "lint": "prettier --check src index.html serve.mjs tests",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.3.2",
-    "lucide-react": "^1.94.0",
-    "motion": "^15.0.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0"
+    "three": "0.187.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@eslint/js": "^10.0.1",
-    "@playwright/test": "1.66.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^10.17.0",
-    "lighthouse": "^13.9.0",
-    "prettier": "^3.10.3",
-    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^6.4.6"
-  },
-  "packageManager": "pnpm@11.25.0"
+    "@types/three": "latest",
+    "playwright-core": "^1.55.0",
+    "axe-core": "latest",
+    "prettier": "^3.7.0"
+  }
 }

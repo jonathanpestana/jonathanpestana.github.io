@@ -3,3 +3,8 @@ dist/
 .ssr/
 test-results/
 playwright-report/
+.DS_Store
+.local/
+*.blend1
+.env*
+*.log

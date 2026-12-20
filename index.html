@@ -1,19 +1,393 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonathan Pestana</title>
-<link rel="icon" href="/jp.svg">
-<script>
-  let preference, language
-  try {preference=localStorage.theme;language=localStorage.lang} catch {}
-  if(location.pathname==="/" && !location.hash && !location.search && (language==="en" || (!language && navigator.language.startsWith("en"))))location.replace("/en/")
-  document.documentElement.dataset.theme=preference || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")
-</script>
-</head>
-<body>
-<div id="root"></div>
-<script type="module" src="/src/main.tsx"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Jonathan Pestana — Software Engineer · JP OS</title>
+    <meta
+      name="description"
+      content="Software Engineer. Crio apps, sites e jogos. Conheça minha trajetória com Flutter na CloudWalk e os projetos da Idle Mode Labs."
+    />
+    <meta name="color-scheme" content="only light" />
+    <link rel="canonical" href="https://jonathanpestana.github.io/" />
+    <meta name="theme-color" content="#ede6df" />
+    <meta property="og:title" content="Jonathan Pestana · Software Engineer" />
+    <meta
+      property="og:description"
+      content="Crio apps, sites e jogos. Explore o Eleva Finance e outros projetos autorais no JP OS."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://jonathanpestana.github.io/" />
+    <meta
+      property="og:image"
+      content="https://jonathanpestana.github.io/preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Jonathan Pestana, Software Engineer, e o smartphone do JP OS."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jonathan Pestana",
+        "url": "https://jonathanpestana.github.io/",
+        "jobTitle": "Software Engineer",
+        "sameAs": [
+          "https://github.com/jonathanpestana",
+          "https://www.linkedin.com/in/jonathanpestana/"
+        ]
+      }
+    </script>
+    <link rel="icon" href="/jp.svg" />
+    <link rel="stylesheet" href="/src/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <noscript
+      ><style>
+        #inicio {
+          height: 100svh;
+          --extra: 0px;
+        }
+        .stage {
+          position: relative;
+        }
+        .actions button,
+        #hit,
+        .social button,
+        .ruler,
+        #menu,
+        .mail button {
+          display: none;
+        }
+        #flat-art {
+          object-fit: fill;
+        }
+        .project {
+          pointer-events: none;
+        }
+        @media (max-width: 720px) {
+          #flat-art {
+            content: url(/intro-m.webp);
+          }
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="go" viewBox="0 0 24 24">
+          <path d="M4 20 20 4M5 4H20V19" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 1V22M3 13L12 22L21 13" />
+        </symbol>
+        <symbol id="chev" viewBox="0 0 24 24">
+          <path d="M2 7L12 17L22 7" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="M3 3L21 21M21 3L3 21" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#trajetoria">Pular a apresentação</a>
+    <header id="mast">
+      <a class="brand" href="#inicio" aria-label="Jonathan Pestana · Início"
+        ><img src="/jp.svg" alt="JP"
+      /></a>
+      <nav id="links" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="location">Início</a
+        ><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a
+        ><i></i>
+        <a href="#contato"
+          >Contato <svg class="ic"><use href="#go" /></svg
+        ></a>
+      </nav>
+      <button
+        id="menu"
+        aria-controls="links"
+        aria-expanded="false"
+        aria-label="Menu"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section id="inicio" aria-label="Apresentação">
+        <div class="stage">
+          <div class="spot" aria-hidden="true"></div>
+          <div id="visual" aria-hidden="true">
+            <div id="shadow"></div>
+            <canvas id="web"></canvas>
+            <div id="flat">
+              <img
+                id="flat-art"
+                srcset="/intro-m.webp 910w, /intro.webp 1586w"
+                sizes="(max-aspect-ratio:11/10) 420px, 1586px"
+                src="/intro.webp"
+                alt=""
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <div id="hero">
+            <h1>Jonathan<br /><span>Pestana</span></h1>
+            <p class="dash">Software Engineer</p>
+            <div class="actions">
+              <button class="primary" data-open="home">
+                Explorar JP OS <svg class="ic"><use href="#go" /></svg>
+              </button>
+              <a href="/Jonathan-Pestana-Flutter.pdf" class="under" download
+                >Currículo <svg class="ic"><use href="#down" /></svg
+              ></a>
+            </div>
+          </div>
+          <button
+            id="hit"
+            aria-label="Abrir o JP OS"
+            data-open="home"
+            tabindex="-1"
+          ></button>
+          <div id="draft" aria-hidden="true">
+            <span>JP OS</span><span>Idle Mode Labs</span>
+          </div>
+          <div id="scale" aria-hidden="true">
+            <span>01 <b>/</b> 04</span><i></i><i></i>
+          </div>
+          <div id="eleva" inert>
+            <div class="el-left">
+              <p class="dash">Idle Mode Labs</p>
+              <h2>Eleva <br />Finance</h2>
+              <p class="dash">Em desenvolvimento</p>
+            </div>
+            <div class="el-right">
+              <h3>Seus gastos, <br />mês a mês.</h3>
+              <button class="primary" data-open="eleva">
+                Explorar prévia <svg class="ic"><use href="#go" /></svg>
+              </button>
+              <small>Dados fictícios</small>
+            </div>
+          </div>
+          <div class="ruler">
+            <span><b id="count">01</b> / 04</span>
+            <div></div>
+            <a href="#onda" id="continue" aria-label="Ver desenho técnico"
+              ><svg class="ic"><use href="#chev" /></svg
+            ></a>
+            <div></div>
+          </div>
+        </div>
+        <div id="onda"></div>
+        <div id="projetos"></div>
+      </section>
+      <noscript
+        ><div class="basic">
+          Projetos da Idle Mode Labs · O Eleva Finance é um aplicativo em
+          desenvolvimento para acompanhar os gastos mensais. Ative o JavaScript
+          para experimentar as prévias.
+        </div></noscript
+      >
+      <section id="laboratorio" class="section">
+        <div class="eyebrow"><span>02 / 04</span><i></i>Projetos autorais</div>
+        <div class="lead">
+          <h2>Idle Mode <br />Labs<span>.</span></h2>
+          <div>
+            <p>
+              Criei a Idle Mode Labs para lançar meus próprios apps, sites e
+              jogos. Aqui você pode experimentar três ideias em desenvolvimento.
+            </p>
+            <a
+              class="under"
+              href="https://idlemode.dev/"
+              target="_blank"
+              rel="noopener"
+              >idlemode.dev <svg class="ic"><use href="#go" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="works">
+          <button class="project finance" data-open="eleva">
+            <span class="art" aria-hidden="true"
+              ><span class="columns"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i></span
+            ></span>
+            <span class="project-name"
+              >Eleva Finance <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">Finanças pessoais</span>
+          </button>
+          <button class="project node" data-open="node">
+            <span class="art" aria-hidden="true"
+              ><svg viewBox="0 0 400 300" id="rack"></svg
+            ></span>
+            <span class="project-name"
+              >NODE//ZERO <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">Jogo de mineração incremental</span>
+          </button>
+          <button class="project orbit" data-open="orbit">
+            <span class="art" aria-hidden="true"
+              ><span class="planet"></span><i></i><i></i><i></i
+            ></span>
+            <span class="project-name"
+              >ORBIT <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">Hábitos diários</span>
+          </button>
+        </div>
+      </section>
+      <section id="trajetoria" class="section">
+        <div class="eyebrow"><span>03 / 04</span><i></i>Trajetória</div>
+        <div class="career">
+          <div class="intro">
+            <h2>Do suporte <br />ao código<span>.</span></h2>
+            <p>
+              Na CloudWalk, comecei investigando os problemas que chegavam pelo
+              suporte da InfinitePay. Em 2024, uma seleção interna me levou à
+              equipe que desenvolvia o app.
+            </p>
+            <a href="/Jonathan-Pestana-Flutter.pdf" download class="under"
+              >Currículo Flutter <svg class="ic"><use href="#down" /></svg
+            ></a>
+          </div>
+          <div class="timeline">
+            <article>
+              <small>Set 2024 — Mai 2026</small>
+              <h3>Software Engineer I</h3>
+              <strong>CloudWalk</strong>
+              <p>
+                Desenvolvi funcionalidades em Flutter e Dart para Android e iOS.
+                Também corrigi falhas em produção e escrevi testes unitários e
+                de ponta a ponta.
+              </p>
+              <details open>
+                <summary>InfinitePay · Cadastro por CPF</summary>
+                <p>
+                  Fui o único desenvolvedor mobile do novo cadastro. Trabalhei
+                  com backend, design e QA. Nos testes comparativos, o tempo de
+                  cadastro caiu e mais pessoas concluíram o processo. A equipe
+                  aprovou e lançou o fluxo.
+                </p>
+              </details>
+              <details>
+                <summary>InfinitePay · Cadastro por CNPJ</summary>
+                <p>
+                  Desenvolvi a abertura de contas PJ com outro desenvolvedor
+                  mobile e a equipe de onboarding. O novo fluxo entrou em
+                  produção após resultados positivos nos testes.
+                </p>
+              </details>
+              <details>
+                <summary>Jim · Lançamento nos EUA</summary>
+                <p>
+                  Participei da criação e do lançamento do Jim, aplicativo da
+                  CloudWalk para o mercado americano. Desenvolvi funcionalidades
+                  em Flutter e Dart para as duas plataformas móveis.
+                </p>
+              </details>
+            </article>
+            <article>
+              <small>Out 2023 — Set 2024</small>
+              <h3>Support Engineer I</h3>
+              <strong>CloudWalk</strong>
+              <p>
+                Atendi clientes da InfinitePay pelo Intercom. Investiguei
+                incidentes, documentei falhas e acompanhei a resolução com as
+                equipes de Produto e Engenharia.
+              </p>
+              <a class="under" href="/Jonathan-Pestana-Suporte.pdf" download
+                >Currículo de suporte <svg class="ic"><use href="#down" /></svg
+              ></a>
+            </article>
+            <article>
+              <small>2012–2016 · 2018–2022</small>
+              <h3>Atendimento ao cliente</h3>
+              <strong>Varejo</strong>
+              <p>
+                No Empório Rio das Ostras e no Supermercado Fluminense, aprendi
+                a ouvir o cliente, entender o problema e explicar a solução.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="facts">
+          <div>
+            <small>Desenvolvimento mobile</small>
+            <p>Flutter, Dart, BLoC, Android e iOS</p>
+          </div>
+          <div>
+            <small>Engenharia</small>
+            <p>Git, APIs, testes unitários e de ponta a ponta</p>
+          </div>
+          <div>
+            <small>Formação</small>
+            <p>Desenvolvimento Web · Trybe<br />Logística · UNOPAR</p>
+          </div>
+          <div>
+            <small>Idiomas</small>
+            <p>Português nativo<br />Inglês intermediário</p>
+          </div>
+        </div>
+      </section>
+      <section id="contato" class="section">
+        <div class="eyebrow"><span>04 / 04</span><i></i>Contato</div>
+        <h2>Vamos conversar<span>?</span></h2>
+        <p>
+          Disponível para desenvolvimento mobile e suporte técnico.<br />Trabalho
+          remoto ou na região de Miracema, RJ.
+        </p>
+        <div class="mail">
+          <a href="mailto:jhoo.alves@hotmail.com"
+            >jhoo.alves@hotmail.com <svg class="ic"><use href="#go" /></svg></a
+          ><button data-copy>Copiar e-mail</button>
+        </div>
+        <svg id="signature" viewBox="0 0 600 350" aria-hidden="true"></svg>
+        <div class="social">
+          <a
+            class="under"
+            href="https://www.linkedin.com/in/jonathanpestana/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn <svg class="ic"><use href="#go" /></svg
+          ></a>
+          <a
+            class="under"
+            href="https://github.com/jonathanpestana"
+            target="_blank"
+            rel="noopener"
+            >GitHub <svg class="ic"><use href="#go" /></svg
+          ></a>
+          <button class="under" data-open="home">
+            Explorar JP OS <svg class="ic"><use href="#go" /></svg>
+          </button>
+        </div>
+        <footer>
+          <span>© 2026 Jonathan Pestana</span
+          ><a href="#inicio"
+            >Voltar ao topo <svg class="ic"><use href="#down" /></svg
+          ></a>
+        </footer>
+      </section>
+    </main>
+    <dialog id="os" aria-label="JP OS">
+      <div class="os-frame">
+        <div class="device">
+          <div class="status">
+            <time id="clock"></time><i></i><span>JP OS</span>
+          </div>
+          <div id="ui"></div>
+          <button
+            id="home-bar"
+            aria-label="Voltar à tela inicial do JP OS"
+          ></button>
+        </div>
+        <button id="exit" aria-label="Fechar JP OS">
+          <svg class="ic"><use href="#x" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
 </html>
