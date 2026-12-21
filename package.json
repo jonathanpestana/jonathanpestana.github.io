@@ -5,12 +5,12 @@
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node pages/render.mjs && vite",
+    "build": "node pages/render.mjs && tsc --noEmit && vite build",
     "start": "node serve.mjs",
     "test": "node tests/check.mjs",
-    "format": "prettier --write src index.html serve.mjs tests",
-    "lint": "prettier --check src index.html serve.mjs tests",
+    "format": "prettier --write src pages/*.mjs serve.mjs tests",
+    "lint": "prettier --check src pages/*.mjs serve.mjs tests",
     "preview": "vite preview"
   },
   "dependencies": {

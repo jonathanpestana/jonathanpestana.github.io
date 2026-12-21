@@ -1,6 +1,30 @@
 import "./os.css";
+import "./editorial.css";
 import "./os";
 import { initStory } from "./story";
-initStory();
 import { details } from "./details";
+
+initStory();
 details();
+
+const language = document.querySelector<HTMLAnchorElement>(".language")!;
+const alternate = language.pathname;
+const destinations = [
+  "contato",
+  "trajetoria",
+  "laboratorio",
+  "cloudwalk",
+  "projetos",
+  "onda",
+];
+function syncLanguage() {
+  const current = destinations.find(
+    (id) =>
+      document.getElementById(id)!.getBoundingClientRect().top <
+      innerHeight * 0.42,
+  );
+  language.href = alternate + (current ? "#" + current : "");
+}
+language.addEventListener("focus", syncLanguage);
+language.addEventListener("pointerenter", syncLanguage);
+language.addEventListener("click", syncLanguage);

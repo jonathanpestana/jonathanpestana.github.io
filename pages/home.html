@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}">
+  <head>
+    @metadata
+    <link rel="icon" href="/jp.svg" />
+    <link rel="stylesheet" href="/src/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <noscript
+      ><style>
+        #inicio {
+          height: 100svh;
+          --extra: 0px;
+        }
+        .stage {
+          position: relative;
+        }
+        .actions button,
+        #hit,
+        .social button,
+        .ruler,
+        #menu,
+        .mail button {
+          display: none;
+        }
+        #flat-art {
+          object-fit: fill;
+        }
+        .project {pointer-events: none;} .caption {display:none;}
+        @media (max-width: 720px) {
+          #flat-art {
+            content: url(/intro-m.webp);
+          }
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="go" viewBox="0 0 24 24">
+          <path d="M4 20 20 4M5 4H20V19" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 1V22M3 13L12 22L21 13" />
+        </symbol>
+        <symbol id="chev" viewBox="0 0 24 24">
+          <path d="M2 7L12 17L22 7" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="M3 3L21 21M21 3L3 21" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#cloudwalk">{{Pular para a experiência profissional|Skip to professional work}}</a>
+    <header id="mast">
+      <a class="brand" href="#inicio" aria-label="Jonathan Pestana · {{Início|Home}}"><img src="/jp.svg" alt="JP" /></a>
+      <nav id="links" aria-label="{{Navegação principal|Main navigation}}">
+        <a href="#inicio" aria-current="location">{{Início|Home}}</a>
+        <a href="#projetos">{{Projetos|Work}}</a>
+        <a href="#trajetoria">{{Trajetória|Career}}</a><i></i>
+        <a href="#contato">{{Contato|Contact}} <svg class="ic"><use href="#go"/></svg></a>
+      </nav>
+      @language
+      <button
+        id="menu"
+        aria-controls="links"
+        aria-expanded="false"
+        aria-label="Menu"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section id="inicio" aria-label="{{Apresentação|Introduction}}">
+        <div class="stage">
+          <div class="spot" aria-hidden="true"></div>
+          <div id="visual" aria-hidden="true">
+            <div id="shadow"></div>
+            <canvas id="web"></canvas>
+            <div id="flat">
+              <img
+                id="flat-art"
+                srcset="/intro-m.webp 910w, /intro.webp 1586w"
+                sizes="(max-aspect-ratio:11/10) 420px, 1586px"
+                src="/intro.webp"
+                alt=""
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <div id="hero">
+            <h1>Jonathan<br /><span>Pestana</span></h1>
+            <p class="dash">Software Engineer</p>
+            <p class="position">{{Na|At}} <a href="#cloudwalk">CloudWalk</a>, {{criei recursos em Flutter <br>para a|I built Flutter features <br>for}} <a href="@basework/infinitepay/">InfinitePay</a> {{e o|and}} <a href="@basework/jim/">Jim</a>.</p>
+            <div class="actions">
+              <button class="primary" aria-haspopup="dialog" aria-label="{{Explorar JP OS, abrir telefone interativo|Explore JP OS, open interactive phone}}" data-open="home">
+                {{Explorar JP OS|Explore JP OS}} <svg class="ic"><use href="#go" /></svg>
+              </button>
+              <a href="/Jonathan-Pestana-Flutter.pdf" class="under" download
+                >{{Currículo|Résumé}} <svg class="ic"><use href="#down" /></svg
+              ></a>
+            </div>
+          </div>
+          <button
+            id="hit"
+            aria-label="{{Abrir o JP OS|Open JP OS}}"
+            data-open="home"
+            tabindex="-1"
+          ></button>
+          <div id="draft" aria-hidden="true">
+            <span>JP OS</span><span>Idle Mode Labs</span>
+          </div>
+          <div id="scale" aria-hidden="true">
+            <span>01 <b>/</b> 04</span><i></i><i></i>
+          </div>
+          <div id="eleva" inert>
+            <div class="el-left">
+              <p class="dash">Idle Mode Labs</p>
+              <h2>Eleva <br />Finance</h2>
+              <p class="dash">{{Em desenvolvimento|In development}}</p>
+            </div>
+            <div class="el-right">
+              <h3>{{Seus gastos, <br />mês a mês.|Track your <br />spending.}}</h3>
+              <button class="primary" data-open="eleva">
+                {{Explorar prévia|Try the demo}} <svg class="ic"><use href="#go" /></svg>
+              </button>
+              <small>{{Dados fictícios|Sample data}}</small>
+            </div>
+          </div>
+          <div class="ruler">
+            <span><b id="count">01</b> / 04</span>
+            <div></div>
+            <a href="#onda" id="continue" aria-label="{{Ver desenho técnico|View blueprint}}"
+              ><svg class="ic"><use href="#chev" /></svg
+            ></a>
+            <div></div>
+          </div>
+        </div>
+        <div id="onda"></div>
+        <div id="projetos"></div>
+      </section>
+
+      <section id="cloudwalk" class="section">
+        <div class="eyebrow"><span>02 / 04</span><i></i>{{Experiência em produto|Shipped products}}</div>
+        <div class="lead">
+          <div><h2>CloudWalk<span>.</span></h2>
+          <small>Flutter · Dart · Android · iOS</small></div>
+          <p>{{Na InfinitePay, trabalhei na abertura de contas no Brasil. No Jim, participei do lançamento de um aplicativo para o mercado americano.|I worked on account onboarding for InfinitePay in Brazil. For Jim, I helped launch an app in the US.}}</p>
+        </div>
+        <div class="showcases">
+          <a class="story" href="@basework/infinitepay/">
+            <div class="cover">@art-infinitepay</div>
+            <div class="story-name"><h3>InfinitePay</h3><span>↗</span></div>
+            <p>{{Fui o único desenvolvedor mobile no novo cadastro por CPF. Nos testes, o tempo de cadastro caiu e a taxa de conclusão aumentou.|I was the sole mobile developer on the new individual sign-up flow. In comparative tests, more people finished and sign-up took less time.}}</p>
+            <span class="under">{{Conhecer o projeto|Read the case study}}</span>
+          </a>
+          <a class="story" href="@basework/jim/">
+            <div class="cover">@art-jim</div>
+            <div class="story-name"><h3>Jim</h3><span>↗</span></div>
+            <p>{{Ajudei a criar e lançar o Jim nos EUA. Desenvolvi recursos para consultar, verificar e atualizar dados de cadastro no Android e no iOS.|I helped build and launch Jim in the US. I worked on viewing, verifying and updating account information on Android and iOS.}}</p>
+            <span class="under">{{Conhecer o projeto|Read the case study}}</span>
+          </a>
+        </div>
+      </section>
+      <section id="laboratorio" class="section">
+        <div class="eyebrow"><span>02 / 04</span><i></i>{{Projetos autorais|Independent work}}</div>
+        <div class="lead">
+          <h2>Idle Mode <br />Labs<span>.</span></h2>
+          <div>
+            <p>{{Criei a Idle Mode Labs para desenvolver meus próprios apps, sites e jogos. Você já pode experimentar três projetos em desenvolvimento.|I started Idle Mode Labs to build my own apps, websites and games. Try three projects I’m currently developing.}}</p>
+            <a class="under" href="https://idlemode.dev/" target="_blank" rel="noopener">idlemode.dev <svg class="ic"><use href="#go" /></svg></a>
+          </div>
+        </div>
+        <div class="works">
+          <article><button class="project finance" data-open="eleva">
+            <span class="art" aria-hidden="true"
+              ><span class="columns"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i></span
+            ></span>
+            <span class="project-name"
+              >Eleva Finance <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">{{Finanças pessoais|Personal finance}} · {{Experimentar|Try demo}}</span></button><a class="under" href="@basework/eleva-finance/" aria-label="{{Sobre o projeto|Project notes}} · Eleva Finance">{{Sobre o projeto|Project notes}} ↗</a></article>
+          <article><button class="project node" data-open="node">
+            <span class="art" aria-hidden="true"
+              ><svg viewBox="0 0 400 300" id="rack"></svg
+            ></span>
+            <span class="project-name"
+              >NODE//ZERO <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">{{Jogo de mineração incremental|Incremental mining game}} · {{Experimentar|Try demo}}</span></button><a class="under" href="@basework/node-zero/" aria-label="{{Sobre o projeto|Project notes}} · NODE//ZERO">{{Sobre o projeto|Project notes}} ↗</a></article>
+          <article><button class="project orbit" data-open="orbit">
+            <span class="art" aria-hidden="true"
+              ><span class="planet"></span><i></i><i></i><i></i
+            ></span>
+            <span class="project-name"
+              >ORBIT <svg class="ic"><use href="#go" /></svg></span
+            ><span class="caption">{{Hábitos diários|Daily habits}} · {{Experimentar|Try demo}}</span></button><a class="under" href="@basework/orbit/" aria-label="{{Sobre o projeto|Project notes}} · ORBIT">{{Sobre o projeto|Project notes}} ↗</a></article>
+        </div>
+      </section>
+
+      <aside class="making">
+        <a href="@basework/jp-os/"><span class="making-art"></span><div><small>{{Por trás do portfólio|Behind the portfolio}}</small><h3>{{Como o JP OS funciona|How JP OS works}} <span>↗</span></h3><p>{{Do modelo no Blender aos filamentos de luz que acompanham a rolagem.|From the Blender model to the light filaments that follow your scroll.}}</p></div></a>
+      </aside>
+      <section id="trajetoria" class="section">
+        <div class="eyebrow"><span>03 / 04</span><i></i>{{Trajetória|Career}}</div>
+        <div class="career">
+          <div class="intro">
+            <h2>{{Do suporte <br />ao código|From support <br />to software}}<span>.</span></h2>
+            <div class="portrait"><img src="/jonathan-pestana.jpg" alt="Jonathan Pestana" width="1280" height="1280" loading="lazy" decoding="async" /><p>{{No suporte da InfinitePay, eu ouvia os clientes e investigava falhas. Hoje, quando desenvolvo uma funcionalidade, penso em como explicaria cada passo a quem vai usá-la.|At InfinitePay support, I listened to customers and investigated issues. Today, when building a feature, I think about how I’d explain each step to the person using it.}}</p></div>
+            <a href="/Jonathan-Pestana-Flutter.pdf" download class="under">{{Currículo de engenharia mobile|Mobile engineering résumé}} <svg class="ic"><use href="#down" /></svg></a>
+          </div>
+          <div class="timeline">
+            <article>
+              <small>{{Set 2024 — Mai 2026|Sep 2024 — May 2026}}</small>
+              <h3>Software Engineer I</h3>
+              <strong>CloudWalk</strong>
+              <p>{{Uma seleção interna me levou à equipe de engenharia. Desenvolvi em Flutter e Dart, corrigi falhas em produção e escrevi testes unitários e de ponta a ponta.|An internal selection process brought me to engineering. I built features in Flutter and Dart, fixed production bugs and wrote unit and end-to-end tests.}}</p>
+              <details open><summary>InfinitePay · {{Cadastro por CPF|Personal accounts}}</summary>
+              <p>{{Trabalhei com backend, design e QA no novo cadastro. Depois dos testes comparativos, o fluxo foi aprovado e entrou em produção.|I worked with backend engineers, design and QA on the new sign-up flow. After comparative testing, the team approved and shipped it.}} <a href="@basework/infinitepay/">{{Ver resultados|See results}} ↗</a></p></details>
+              <details><summary>InfinitePay · {{Cadastro por CNPJ|Business accounts}}</summary><p>{{Desenvolvi o cadastro de empresas com outro desenvolvedor mobile e a equipe de onboarding. O fluxo foi lançado após resultados positivos nos testes.|I worked with another mobile developer and the onboarding team on business sign-up. We shipped the new flow after positive test results.}}</p></details>
+              <details><summary>Jim · {{Lançamento nos EUA|US launch}}</summary><p>{{Participei da criação do aplicativo nas duas plataformas móveis.|I helped build the app for both mobile platforms.}} <a href="@basework/jim/">{{Conhecer o projeto|Read the case study}} ↗</a></p></details>
+            </article>
+            <article>
+              <small>{{Out 2023 — Set 2024|Oct 2023 — Sep 2024}}</small>
+              <h3>Support Engineer I</h3>
+              <strong>CloudWalk</strong>
+              <p>{{Na InfinitePay, investiguei incidentes relatados no Intercom. Documentei como reproduzir as falhas e acompanhei a resolução com Produto e Engenharia.|At InfinitePay, I investigated incidents reported through Intercom. I documented how to reproduce issues and followed up with Product and Engineering until resolution.}}</p>
+              <a class="under" href="/Jonathan-Pestana-Suporte.pdf" download>{{Currículo de suporte|Support résumé}} <svg class="ic"><use href="#down" /></svg></a>
+            </article>
+            <article>
+              <small>2012–2016 · 2018–2022</small>
+              <h3>{{Atendimento ao cliente|Customer service}}</h3>
+              <strong>{{Varejo|Retail}}</strong>
+              <p>{{No Empório Rio das Ostras e no Supermercado Fluminense, aprendi a ouvir o cliente, entender o problema e explicar a solução.|At Empório Rio das Ostras and Supermercado Fluminense, I learned to listen, understand the problem and explain the solution.}}</p>
+            </article>
+          </div>
+        </div>
+        <div class="facts">
+          <div><small>Mobile</small><p>Flutter, Dart, BLoC, Android {{e|and}} iOS</p></div>
+          <div><small>Web · JP OS</small><p>TypeScript, Three.js, WebGL, Vite</p></div>
+          <div><small>{{Formação|Education}}</small><p>{{Desenvolvimento Web|Web development}} · Trybe<br />{{Logística|Logistics}} · UNOPAR</p></div>
+          <div><small>{{Idiomas|Languages}}</small><p>{{Português nativo<br />Inglês intermediário|Native Portuguese<br />Intermediate English}}</p></div>
+        </div>
+      </section>
+      <section id="contato" class="section">
+        <div class="eyebrow"><span>04 / 04</span><i></i>{{Contato|Contact}}</div>
+        <h2>{{Vamos conversar<span>?</span>|Let’s talk<span>.</span>}}</h2>
+        <p>{{Busco oportunidades em engenharia de software, com foco em aplicativos Flutter para Android e iOS. Trabalho remotamente ou na região de Miracema, RJ.|I’m looking for software engineering roles focused on Flutter apps for Android and iOS. I’m available remotely or near Miracema, Brazil.}}</p>
+        <div class="mail">
+          <a href="mailto:jhoo.alves@hotmail.com"
+            >jhoo.alves@hotmail.com <svg class="ic"><use href="#go" /></svg></a
+          ><button data-copy>{{Copiar e-mail|Copy email}}</button>
+        </div>
+        <svg id="signature" viewBox="0 0 600 350" aria-hidden="true"></svg>
+        <div class="social">
+          <a
+            class="under"
+            href="https://www.linkedin.com/in/jonathanpestana/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn <svg class="ic"><use href="#go" /></svg
+          ></a>
+          <a
+            class="under"
+            href="https://github.com/jonathanpestana"
+            target="_blank"
+            rel="noopener"
+            >GitHub <svg class="ic"><use href="#go" /></svg
+          ></a>
+          <button class="under" data-open="home">
+            {{Explorar JP OS|Explore JP OS}} <svg class="ic"><use href="#go" /></svg>
+          </button>
+        </div>
+        <footer>
+          <span>© 2026 Jonathan Pestana</span
+          ><a href="#inicio"
+            >{{Voltar ao topo|Back to top}} <svg class="ic"><use href="#down" /></svg
+          ></a>
+        </footer>
+      </section>
+    </main>
+    <dialog id="os" aria-label="JP OS">
+      <div class="os-frame">
+        <div class="device">
+          <div class="status">
+            <time id="clock"></time><i></i><span>JP OS</span>
+          </div>
+          <div id="ui"></div>
+          <button
+            id="home-bar"
+            aria-label="{{Voltar à tela inicial do JP OS|Back to JP OS home}}"
+          ></button>
+        </div>
+        <button id="exit" aria-label="{{Fechar JP OS|Close JP OS}}">
+          <svg class="ic"><use href="#x" /></svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

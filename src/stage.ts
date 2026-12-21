@@ -1,3 +1,4 @@
+import { local } from "./locale";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { surface, wallpaper, blueprint, elevaArt } from "./graphics";
@@ -34,7 +35,7 @@ export async function makeStage(el: HTMLCanvasElement) {
   amount.fillStyle = "#fff";
   amount.font = "430 38px Inter";
   amount.letterSpacing = "-1.2px";
-  amount.fillText("Gastos do mês", 6, 41);
+  amount.fillText(local("Gastos do mês", "Monthly spending"), 6, 41);
   amount.font = "490 91px Inter";
   amount.letterSpacing = "-3px";
   amount.fillText("R$ 1.240,00", 2, 138);

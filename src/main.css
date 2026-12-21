@@ -161,8 +161,8 @@ nav .ic {
 }
 #inicio {
   position: relative;
-  height: 465svh;
-  --extra: 365svh;
+  height: 325svh;
+  --extra: 225svh;
 }
 #onda,
 #projetos {
@@ -1406,7 +1406,7 @@ footer .ic {
       scale: 1 1;
     }
   }
-  .timeline details[open] p {
+  .timeline details:not(:first-of-type)[open] p {
     animation: enter 0.32s;
   }
 }

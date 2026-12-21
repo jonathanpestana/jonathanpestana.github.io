@@ -1,7 +1,9 @@
+import { globSync } from "node:fs";
 import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     rollupOptions: {
+      input: globSync(["index.html", "en/index.html", "work/*/index.html", "en/work/*/index.html"]),
       output: {
         manualChunks(id) {
           if (

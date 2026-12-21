@@ -8,3 +8,9 @@ playwright-report/
 *.blend1
 .env*
 *.log
+# Localized HTML entries created by pages/render.mjs
+/index.html
+/en/
+/work/
+/public/sitemap.xml
+/public/covers/

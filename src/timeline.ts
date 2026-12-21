@@ -7,7 +7,7 @@ export function frame(t: number, w: number, h: number, mobile: boolean) {
     zoom = smooth(t, 0.688, 0.935);
   const spike = Math.sin(move * Math.PI);
   const start = mobile
-    ? Math.min(h * 0.54, w * 1.19)
+    ? Math.min(h * 0.495, w * 1.15)
     : Math.min(h * 0.865, w * 0.575);
   const center = mobile
     ? Math.min(w * 0.845, h * 0.71)
@@ -20,7 +20,7 @@ export function frame(t: number, w: number, h: number, mobile: boolean) {
     (end / 740) * zoom;
   const x = w * (mobile ? 0.5 : 0.758 - 0.258 * move);
   const y =
-    ((mobile ? 0.657 : 0.478) * h * (1 - move) +
+    ((mobile ? 0.678 : 0.478) * h * (1 - move) +
       (h * (mobile ? 0.147 : 0.104) + 755 * k) * move) *
       (1 - zoom) +
     h * 0.5 * zoom;

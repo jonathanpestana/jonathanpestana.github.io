@@ -1,3 +1,4 @@
+import { local } from "./locale";
 type Ctx = CanvasRenderingContext2D;
 const pi = Math.PI;
 export function surface(w: number, h: number, dpr = 1) {
@@ -248,7 +249,7 @@ function display(c: Ctx, wire: boolean) {
     for (let i = -1; i <= 1; i++)
       line(582, 161 + 14 * i, 630, 161 + 14 * i, 3.3, ink);
     box(c, 40, 256, 623, 96, 24, null, "#5d5a57", 1.55);
-    text("Agosto", 274, 317, 37);
+    text(local("Agosto", "August"), 274, 317, 37);
     for (const [x, dir] of [
       [84, -1],
       [619, 1],
@@ -265,7 +266,11 @@ function display(c: Ctx, wire: boolean) {
       box(c, 62 + 84 * i, 856 - v, 67, v, 11, null, thin, 1),
     );
   }
-  ["Moradia", "Alimentação", "Transporte"].forEach((n, i) => {
+  [
+    local("Moradia", "Housing"),
+    local("Alimentação", "Food"),
+    local("Transporte", "Transport"),
+  ].forEach((n, i) => {
     let y = 949 + 112 * i;
     line(53, y + 43, 650, y + 43, 1.45);
     text(n, 145, y, 36);

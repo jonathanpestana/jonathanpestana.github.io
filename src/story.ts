@@ -1,3 +1,4 @@
+import { local } from "./locale";
 import { frame, smooth, type Frame } from "./timeline";
 const $ = <E extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as E;
@@ -50,7 +51,11 @@ export function initStory() {
     header.classList.toggle("menu-open", state);
     menu.setAttribute("aria-expanded", String(state));
   }
-  menu.onclick = () => toggle(!header.classList.contains("menu-open"));
+  menu.onclick = () => {
+    const opening = !header.classList.contains("menu-open");
+    toggle(opening);
+    if (opening) links.querySelector("a")?.focus({ preventScroll: true });
+  };
   document.addEventListener("click", (e) => {
     if (!menu.contains(e.target as Node)) toggle();
   });
@@ -121,14 +126,8 @@ export function initStory() {
     }
     const a = 1 - smooth(t, 0.006, mobile ? 0.078 : 0.104),
       b = smooth(t, mobile ? 0.907 : 0.859, 0.962);
-    const nav = 1 - smooth(t, 0.002, 0.056) + smooth(t, 0.928, 0.96);
-    if (!mobile) {
-      links.style.opacity = String(nav);
-      links.inert = nav < 0.4;
-    } else {
-      links.style.opacity = "";
-      links.inert = false;
-    }
+    const transit = t > 0.05 && t < 0.94;
+    header.classList.toggle("travel", transit);
     const shadowX = mobile ? 0.345 : 0.634;
     shadow.style.left = (shadowX + (0.5 - shadowX) * move) * w + "px";
     shadow.style.setProperty("--angle", (1 - move) * 6 + "deg");
@@ -148,6 +147,12 @@ export function initStory() {
     hit.style.display = Math.max(a, b) > 0.7 ? "block" : "none";
     hit.classList.toggle("end", b > 0.7);
     hit.dataset.open = b > 0.7 ? "eleva" : "home";
+    hit.setAttribute(
+      "aria-label",
+      b > 0.7
+        ? local("Abrir prévia do Eleva", "Open Eleva demo")
+        : local("Abrir o JP OS", "Open JP OS"),
+    );
     draft.style.opacity = String(
       smooth(t, 0.24, 0.336) * (1 - smooth(t, 0.503, 0.535)),
     );
@@ -157,22 +162,29 @@ export function initStory() {
     $("count").textContent = t < 0.6 ? "01" : "02";
     const [dest, label] =
       t < 0.36
-        ? ["onda", "Ver desenho técnico"]
+        ? ["onda", local("Ver desenho técnico", "View blueprint")]
         : t < 0.8
-          ? ["projetos", "Conhecer o Eleva"]
-          : ["laboratorio", "Ver outros projetos"];
+          ? ["projetos", local("Conhecer o Eleva", "Explore Eleva")]
+          : [
+              "cloudwalk",
+              local("Ver projetos da CloudWalk", "See CloudWalk projects"),
+            ];
     next.href = "#" + dest;
     next.setAttribute("aria-label", label);
     const ruler = next.parentElement!;
-    ruler.style.opacity = String(nav);
-    ruler.inert = nav < 0.5;
+    ruler.classList.toggle("in-transit", transit);
     if (paint) {
       paint(f);
       flat.hidden = true;
     } else {
       flat.hidden = false;
       const name = t < 0.29 ? "intro" : t < 0.765 ? "onda" : "eleva";
-      const url = "/" + name + (mobile ? "-m" : "") + ".webp";
+      const url =
+        "/" +
+        name +
+        (name !== "intro" ? local("", "-en") : "") +
+        (mobile ? "-m" : "") +
+        ".webp";
       if (pic.hasAttribute("srcset") || pic.getAttribute("src") !== url) {
         pic.src = url;
         pic.removeAttribute("srcset");

@@ -18,6 +18,7 @@ try {
     "chat",
     "contact",
     "settings",
+    "about",
   ]) {
     if (["inicio", "projetos"].includes(name))
       await p.evaluate(
