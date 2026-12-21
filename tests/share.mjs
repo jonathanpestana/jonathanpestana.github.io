@@ -30,18 +30,18 @@ html,body{scrollbar-width:none}
 .titlecard b{font:842 117px/.87 Inter;letter-spacing:-.07em;margin:30px 0 0 -7px}
 .titlecard img{width:95px}
 .titlecard .dash{font-size:39px}
-.titlecard small{font:500 22px DM;letter-spacing:-.02em;border-top:1px solid #afa397;padding-top:18px;margin-top:15px;width:460px}
+.titlecard small{font:500 21px/1.35 DM;letter-spacing:-.02em;border-top:1px solid #afa397;padding-top:18px;margin-top:15px;width:525px}
 `,
     });
-    await p.locator(".stage").evaluate((stage, en) => {
+    await p.locator(".stage").evaluate((stage) => {
       const el = document.createElement("div");
       el.className = "titlecard";
       el.innerHTML =
         '<img src="/jp.svg"><b>Jonathan<br>Pestana</b><p class="dash">Software Engineer</p><small>' +
-        (en ? "Mobile engineering" : "Engenharia mobile") +
-        "　/　Flutter · Android · iOS</small>";
+        stage.querySelector("#hero .position").innerHTML +
+        "</small>";
       stage.append(el);
-    }, en);
+    });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(450);
     await p.screenshot({
@@ -49,6 +49,11 @@ html,body{scrollbar-width:none}
       quality: 95,
     });
     for (const story of stories) {
+      if (
+        process.env.SOCIAL_REFRESH &&
+        !["infinitepay", "jim"].includes(story.id)
+      )
+        continue;
       await p.goto(
         (process.env.URL || "http://127.0.0.1:4173/") +
           (en ? "en/" : "") +
@@ -67,7 +72,7 @@ html,body{scrollbar-width:none}
       .case-head{grid-template-columns:1fr 1fr;height:450px;border:0;gap:24px}
       .case-head h1{font-size:${story.name.length > 10 ? 76 : 91}px;margin:20px 0}
       .case-head small {font-size:21px}
-      .case-head p{font-size:32px}
+      .case-head p{font-size:32px;text-wrap:balance}
       .case-head .cover{aspect-ratio:1.64;}
       `,
       });

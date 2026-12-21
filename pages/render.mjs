@@ -53,8 +53,8 @@ for (const en of [false, true]) {
         "",
         "Jonathan Pestana — Software Engineer · JP OS",
         tr(
-          "Desenvolvi em Flutter na CloudWalk para a InfinitePay e o Jim. Conheça minha trajetória e experimente meus apps e jogos no JP OS.",
-          "I built Flutter features at CloudWalk for InfinitePay and Jim. Explore my work and try my own apps and games in JP OS.",
+          "Crio aplicativos, sites e jogos. Alguns deles você pode experimentar aqui mesmo. Explore o JP OS e conheça minha trajetória.",
+          "I build apps, websites, and games. You can try some of them right here. Explore JP OS and see how I got started.",
         ),
       ),
     )

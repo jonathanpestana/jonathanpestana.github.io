@@ -35,7 +35,10 @@
   max-width: 48vw;
   margin: 0 0 min(2vw, 3.5svh);
 }
-.position a,
+.position strong {
+  font-weight: 670;
+  color: var(--ink);
+}
 .timeline p a {
   pointer-events: auto;
   font-weight: 670;
@@ -45,12 +48,8 @@
   text-underline-offset: 0.18em;
   text-decoration-color: var(--orange);
 }
-.position a:hover,
 .timeline p a:hover {
   color: var(--accent-text);
-}
-.position a {
-  white-space: nowrap;
 }
 .primary {
   background: color-mix(in srgb, var(--orange) 85%, #4c1000);
@@ -491,9 +490,6 @@
   .case header {
     gap: 2.4vw;
   }
-}
-#hero .position a:focus-visible {
-  outline-offset: 1px;
 }
 
 @media (max-width: 360px) {

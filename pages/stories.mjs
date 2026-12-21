@@ -5,10 +5,13 @@ export const stories = [
     name: "InfinitePay",
     org: "CloudWalk",
     tag: "Flutter · Dart · Android · iOS",
-    title: ["Abertura de contas no Brasil", "Opening accounts in Brazil"],
+    title: [
+      "Conta digital, Pix e vendas no cartão",
+      "A digital account for Pix and card payments",
+    ],
     intro: [
-      "Na InfinitePay, trabalhei em dois cadastros. Um para pessoas físicas, com CPF, e outro para empresas, com CNPJ.",
-      "I worked on two sign-up flows for InfinitePay in Brazil. Individuals use a personal tax ID (CPF), while businesses use a company tax ID (CNPJ).",
+      "A InfinitePay reúne pagamentos e gestão de vendas em uma conta digital para empreendedores no Brasil. Trabalhei na abertura de contas para pessoas físicas e empresas.",
+      "InfinitePay brings payments and sales tracking together in a digital account for Brazilian businesses. I worked on sign-up for individuals (CPF) and companies (CNPJ).",
     ],
     sections: [
       [
@@ -42,10 +45,13 @@ export const stories = [
     name: "Jim",
     org: "CloudWalk",
     tag: "Flutter · Dart · Android · iOS",
-    title: ["Lançamento nos Estados Unidos", "Launching in the United States"],
+    title: [
+      "Pagamentos por aproximação e por link",
+      "Tap to Pay and payment links",
+    ],
     intro: [
-      "Participei da criação e do lançamento do Jim, aplicativo da CloudWalk para o mercado americano.",
-      "I helped build and launch Jim, CloudWalk’s app for the US market.",
+      "O Jim transforma o celular em maquininha e permite cobrar a distância por link. Participei da criação e do lançamento do app nos Estados Unidos.",
+      "Jim turns a phone into a card reader and lets sellers collect payments remotely with a link. I helped build and launch the app in the US.",
     ],
     sections: [
       [

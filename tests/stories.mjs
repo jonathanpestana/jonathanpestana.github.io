@@ -30,10 +30,38 @@ try {
       await p.locator("#hero [download]").getAttribute("href"),
       en ? /Flutter-EN.pdf/ : /Flutter.pdf/,
     );
-    const copy = await p.locator(".position").innerText();
-    assert.match(copy, /CloudWalk/);
-    assert(!copy.includes("Flutterpara") && !copy.includes("featuresfor"));
-    await click('.position a[href="#cloudwalk"]');
+    const copy = (await p.locator(".position").innerText())
+      .replace(/\s+/g, " ")
+      .trim();
+    assert.equal(
+      copy,
+      en
+        ? "I build apps, websites, and games. You can try some of them right here."
+        : "Crio aplicativos, sites e jogos. Alguns deles você pode experimentar aqui mesmo.",
+    );
+    assert.equal(
+      await p.locator(".position strong").innerText(),
+      en ? "apps, websites, and games" : "aplicativos, sites e jogos",
+    );
+    assert(
+      (
+        await p
+          .locator('meta[property="og:description"]')
+          .getAttribute("content")
+      ).startsWith(copy),
+    );
+    assert.match(
+      await p
+        .locator('.product-story[data-product="infinitepay"] p')
+        .textContent(),
+      /Pix/,
+    );
+    assert.match(
+      await p.locator('.product-story[data-product="jim"] p').textContent(),
+      en ? /contactless.*payment link/ : /aproximação.*link de pagamento/,
+    );
+    await p.locator(".skip").focus();
+    await p.keyboard.press("Enter");
     await p.waitForURL(base + "#cloudwalk");
     await click("#mast .language");
     await p.waitForURL(root + (en ? "" : "en/") + "#cloudwalk");
