@@ -1,3 +1,4 @@
+import { productArt } from "./productArt";
 import { local } from "./locale";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -13,7 +14,7 @@ function asTexture(img: HTMLCanvasElement, flip = false) {
   tex.anisotropy = 2;
   return tex;
 }
-export async function makeStage(el: HTMLCanvasElement) {
+export async function makeStage(el: HTMLCanvasElement, redraw: () => void) {
   const renderer = new T.WebGLRenderer({
     canvas: el,
     alpha: true,
@@ -42,6 +43,9 @@ export async function makeStage(el: HTMLCanvasElement) {
   const projection = new T.ShaderMaterial({
     uniforms: {
       face: { value: face },
+      infinite: { value: face },
+      jim: { value: face },
+      chapter: { value: 0 },
       valueLayer: { value: asTexture(amount.canvas) },
       app: { value: app },
       flip: { value: 0 },
@@ -52,6 +56,13 @@ export async function makeStage(el: HTMLCanvasElement) {
     vertexShader:
       "varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader: `varying vec2 v; uniform sampler2D face; uniform sampler2D app;uniform float flip;uniform float glint;uniform float unlock;uniform float showLabel; uniform sampler2D valueLayer;
+uniform sampler2D infinite;
+ uniform sampler2D jim;
+ uniform float chapter;
+ float reveal(float progress){
+   float edge=1.-v.y + 0.07*sin(4.5*v.x+progress*3.);
+   return smoothstep(edge-.11,edge+.11,progress*1.4-.2);
+ }
  ${graph}
  void main(){
  vec3 color=mix(texture2D(face,v,-.42).rgb,texture2D(app,v,-.60).rgb,flip);
@@ -71,6 +82,10 @@ export async function makeStage(el: HTMLCanvasElement) {
  color=mix(color,vec3(1.,.99,.982),glyph*flip);
  float aa=max(.48,fwidth(point.x)*.51);
  if(flip>.001 && point.y>575. && point.y<915.)color=mix(color,chart(point,color,showLabel,aa),flip);
+ if(chapter>0.){
+   color=mix(color,texture2D(infinite,v).rgb,reveal(min(1.,chapter)));
+   if(chapter>1.) color=mix(color,texture2D(jim,v).rgb,reveal(chapter-1.));
+ }
  float edge=max(0.,1.-40.*min(v.x,1.-v.x));
  color+=vec3(.99,.92,.85)*(.028*edge+.028*exp(-abs(v.x+.5*v.y-glint)*8.));
  gl_FragColor=vec4(color,1.);}`,
@@ -144,7 +159,21 @@ export async function makeStage(el: HTMLCanvasElement) {
   scene.add(film);
   let lastW = 0,
     lastH = 0;
-  return (f: Frame) => {
+  function poster(name: "InfinitePay" | "Jim") {
+    const texture = asTexture(
+      productArt(name, () => {
+        texture.needsUpdate = true;
+        redraw();
+      }),
+    );
+    return texture;
+  }
+  return (f: Frame, chapter: number) => {
+    if (f.t > 0.6 && projection.uniforms.infinite.value === face) {
+      projection.uniforms.infinite.value = poster("InfinitePay");
+      projection.uniforms.jim.value = poster("Jim");
+    }
+    projection.uniforms.chapter.value = chapter;
     const { w, h, t, mobile, move, zoom, k, y, x, yaw, pitch, roll } = f;
     if (w !== lastW || h !== lastH) {
       renderer.setPixelRatio(
@@ -167,11 +196,12 @@ export async function makeStage(el: HTMLCanvasElement) {
     cam.setViewOffset(w, h, w / 2 - x, h / 2 - y, w, h);
     rig.scale.setScalar(k * 10000);
     rig.position.z = -51.85 * k;
-    rig.rotation.set(pitch, yaw, roll, "ZXY");
+    const turn = Math.sin(chapter * Math.PI);
+    rig.rotation.set(pitch, yaw + 0.17 * turn, roll, "ZXY");
     rig.rotateX(Math.PI / 2);
     projection.uniforms.unlock.value = smooth(t, 0.18, 0.233);
     projection.uniforms.flip.value = smooth(t, 0.303, 0.315);
-    projection.uniforms.glint.value = 1.68 - 2.25 * move;
+    projection.uniforms.glint.value = 1.68 - 2.25 * move + 1.8 * Math.abs(turn);
     projection.uniforms.showLabel.value = smooth(t, 0.616, 0.843);
     heat.value = 1 - zoom;
     film.visible = t > 0.23 && t < 0.705;

@@ -9,6 +9,12 @@ export function initStory() {
     shadow = $("shadow"),
     hero = $("hero"),
     elm = $("eleva"),
+    products = $("products"),
+    productLayers = products.querySelectorAll<HTMLElement>("[data-product]"),
+    switches =
+      products.querySelectorAll<HTMLAnchorElement>(".product-switch a"),
+    mainStop = $("projetos"),
+    secondStop = $("jim"),
     draft = $("draft"),
     next = $<HTMLAnchorElement>("continue"),
     links = $("links"),
@@ -23,6 +29,9 @@ export function initStory() {
   let w = 1,
     h = 1,
     len = 1,
+    step = 1,
+    prevChapter = -1,
+    position = 0,
     start = 0,
     mobile = false,
     pending = false,
@@ -46,7 +55,7 @@ export function initStory() {
   };
   hit.onpointerleave = resetTilt;
   hit.onclick = resetTilt;
-  let paint: ((f: Frame) => void) | undefined;
+  let paint: ((f: Frame, chapter: number) => void) | undefined;
   function toggle(state = false) {
     header.classList.toggle("menu-open", state);
     menu.setAttribute("aria-expanded", String(state));
@@ -71,9 +80,23 @@ export function initStory() {
   function update() {
     pending = false;
     const off = scrollY - start;
+    const travel = Math.min(2, Math.max(0, (off - len) / step));
+    const still = reduce.matches || !paint;
+    // Always finish a screen change, even when the wheel stops between anchors.
+    // A reversed scroll can turn the same animation around mid-flight.
+    const target = Math.round(travel);
+    if (still || prev < 0 || off < len || Math.abs(position - target) > 1.1) {
+      position = target;
+    } else if (position !== target) {
+      const delta = Math.min(48, performance.now() - lastDraw) / 420;
+      position +=
+        Math.sign(target - position) *
+        Math.min(delta, Math.abs(target - position));
+      if (position !== target) schedule();
+    }
+    const chapter = smooth(position, 0, 1) + smooth(position, 1, 2);
     const t0 = Math.max(0, Math.min(1, off / len));
-    let t =
-      reduce.matches || !paint ? (t0 < 0.32 ? 0 : t0 < 0.68 ? 0.5 : 1) : t0;
+    let t = still ? (t0 < 0.32 ? 0 : t0 < 0.68 ? 0.5 : 1) : t0;
     if (
       prev >= 0 &&
       paint &&
@@ -99,14 +122,15 @@ export function initStory() {
           : t >= 0.47
             ? "projetos"
             : "inicio";
-    header.classList.toggle("solid", off > len + 10);
+    header.classList.toggle("solid", off > len + step * 2.17 + 10);
     for (const link of links.querySelectorAll("a")) {
       if (link.hash === "#" + section)
         link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
     const doTilt = tiltX !== aimX || tiltY !== aimY;
-    if (t === prev && !doTilt) return;
+    if (t === prev && !doTilt && chapter === prevChapter) return;
+    prevChapter = chapter;
     if (doTilt) {
       tiltX += 0.16 * (aimX - tiltX);
       tiltY += 0.16 * (aimY - tiltY);
@@ -124,8 +148,16 @@ export function initStory() {
       f.pitch += weight * tiltY;
       f.roll += weight * tiltX * 0.2;
     }
+    const entered = smooth(chapter, 0, 1);
+    const swap = smooth(chapter, 1, 2);
+    if (mobile) {
+      f.k *= 1 - entered * 0.14;
+      f.y -= entered * h * 0.053;
+    }
     const a = 1 - smooth(t, 0.006, mobile ? 0.078 : 0.104),
-      b = smooth(t, mobile ? 0.907 : 0.859, 0.962);
+      b =
+        smooth(t, mobile ? 0.907 : 0.859, 0.962) *
+        (1 - smooth(entered, 0, 0.53));
     const transit = t > 0.05 && t < 0.94;
     header.classList.toggle("travel", transit);
     const shadowX = mobile ? 0.345 : 0.634;
@@ -143,7 +175,24 @@ export function initStory() {
     hero.inert = a < 0.72;
     elm.style.opacity = String(b);
     elm.inert = b < 0.72;
-    elm.style.translate = "0 " + (1 - b) * (mobile ? 0 : 3) + "vh";
+    elm.style.translate =
+      "0 " + ((1 - b) * (mobile ? 0 : 3) - entered * 5) + "vh";
+    products.style.opacity = String(smooth(entered, 0.44, 1));
+    products.inert = entered < 0.64;
+    products.style.translate = "0 " + (1 - entered) * 5 + "vh";
+    for (const layer of productLayers) {
+      const isJim = layer.dataset.product === "jim";
+      const reveal = isJim ? smooth(swap, 0.48, 1) : 1 - smooth(swap, 0, 0.52);
+      layer.style.opacity = String(reveal);
+      layer.style.translate = "0 " + (isJim ? 1 - swap : -swap) * 4 + "vh";
+      layer.inert = isJim ? swap < 0.5 : swap >= 0.5;
+    }
+    switches.forEach((link, i) => {
+      if (i === Math.round(swap)) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
+    $("visual").classList.toggle("branded", chapter > 0);
+
     hit.style.display = Math.max(a, b) > 0.7 ? "block" : "none";
     hit.classList.toggle("end", b > 0.7);
     hit.dataset.open = b > 0.7 ? "eleva" : "home";
@@ -165,24 +214,40 @@ export function initStory() {
         ? ["onda", local("Ver desenho técnico", "View blueprint")]
         : t < 0.8
           ? ["projetos", local("Conhecer o Eleva", "Explore Eleva")]
-          : [
-              "cloudwalk",
-              local("Ver projetos da CloudWalk", "See CloudWalk projects"),
-            ];
+          : chapter >= 1.5
+            ? [
+                "laboratorio",
+                local("Ver projetos autorais", "View personal projects"),
+              ]
+            : chapter >= 0.5
+              ? ["jim", local("Conhecer o Jim", "Explore Jim")]
+              : [
+                  "cloudwalk",
+                  local("Ver projetos da CloudWalk", "See CloudWalk projects"),
+                ];
     next.href = "#" + dest;
     next.setAttribute("aria-label", label);
     const ruler = next.parentElement!;
     ruler.classList.toggle("in-transit", transit);
     if (paint) {
-      paint(f);
+      paint(f, chapter);
       flat.hidden = true;
     } else {
       flat.hidden = false;
-      const name = t < 0.29 ? "intro" : t < 0.765 ? "onda" : "eleva";
+      const name =
+        chapter === 2
+          ? "jim"
+          : chapter === 1
+            ? "infinitepay"
+            : t < 0.29
+              ? "intro"
+              : t < 0.765
+                ? "onda"
+                : "eleva";
       const url =
         "/" +
         name +
-        (name !== "intro" ? local("", "-en") : "") +
+        (name === "onda" || name === "eleva" ? local("", "-en") : "") +
         (mobile ? "-m" : "") +
         ".webp";
       if (pic.hasAttribute("srcset") || pic.getAttribute("src") !== url) {
@@ -198,25 +263,31 @@ export function initStory() {
       requestAnimationFrame(update);
     }
   }
-  function anchorProgress() {
-    return location.hash === "#onda"
-      ? 0.5
-      : location.hash === "#projetos"
-        ? 0.975
-        : null;
+  function anchorOffset() {
+    switch (location.hash) {
+      case "#onda":
+        return len * 0.5;
+      case "#projetos":
+        return len;
+      case "#cloudwalk":
+        return len + step;
+      case "#jim":
+        return len + step * 2;
+      default:
+        return null;
+    }
   }
   function layout() {
-    // Preserve a bookmarked frame on resize without interrupting manual scrolling.
-    const at = anchorProgress();
-    const pinned =
-      at !== null && len > 1 && Math.abs(scrollY - start - len * at) < 2;
-    const oldLen = len;
+    const at = anchorOffset();
+    const pinned = at !== null && len > 1 && Math.abs(scrollY - start - at) < 2;
     w = stage.clientWidth;
     h = stage.clientHeight;
     start = intro.getBoundingClientRect().top + scrollY;
-    len = intro.offsetHeight - h;
-    if (pinned && oldLen !== len)
-      window.scrollTo({ top: start + len * at, behavior: "instant" });
+    len = mainStop.offsetTop;
+    step = (secondStop.offsetTop - len) / 2;
+    const target = anchorOffset();
+    if (pinned && target !== null && target !== at)
+      window.scrollTo({ top: start + target, behavior: "instant" });
     mobile = small.matches && !landscape.matches;
     prev = -1;
     update();
@@ -237,7 +308,10 @@ export function initStory() {
       )
         return;
       const module = await import("./stage");
-      paint = await module.makeStage(canvas);
+      paint = await module.makeStage(canvas, () => {
+        prevChapter = -1;
+        schedule();
+      });
       canvas.hidden = false;
       layout();
     } catch (e) {
@@ -257,10 +331,10 @@ export function initStory() {
   window.addEventListener("pageshow", (event) => {
     layout();
     // The browser may restore a pixel offset computed before its toolbar settled.
-    const at = anchorProgress();
+    const at = anchorOffset();
     if (event.persisted || at === null) return;
     requestAnimationFrame(() => {
-      const target = start + len * at;
+      const target = start + at;
       if (Math.abs(scrollY - target) < len * 0.05)
         window.scrollTo({ top: target, behavior: "instant" });
     });

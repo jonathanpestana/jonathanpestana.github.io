@@ -32,10 +32,7 @@ try {
           if (last) sample.push([now - last, t]);
           last = now;
           scrollTo({
-            top:
-              (document.getElementById("inicio").offsetHeight -
-                document.querySelector(".stage").clientHeight) *
-              t,
+            top: document.querySelector("#projetos").offsetTop * t,
             behavior: "instant",
           });
           if (t < 1) requestAnimationFrame(go);

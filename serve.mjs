@@ -17,6 +17,7 @@ const mime = {
   ".txt": "text/plain; charset=utf-8",
   ".pdf": "application/pdf",
   ".jpg": "image/jpeg",
+  ".png": "image/png",
   ".webp": "image/webp",
 };
 const server = createServer(async (req, res) => {

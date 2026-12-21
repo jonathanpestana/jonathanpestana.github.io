@@ -161,10 +161,13 @@ nav .ic {
 }
 #inicio {
   position: relative;
-  height: 325svh;
+  height: calc(100svh + var(--extra) + var(--chapter) * 2.17);
+  --chapter: 89svh;
   --extra: 225svh;
 }
 #onda,
+#cloudwalk,
+#jim,
 #projetos {
   position: absolute;
   top: calc(var(--extra) * 0.5);
@@ -173,7 +176,13 @@ nav .ic {
   pointer-events: none;
 }
 #projetos {
-  top: calc(var(--extra) * 0.975);
+  top: var(--extra);
+}
+#cloudwalk {
+  top: calc(var(--extra) + var(--chapter));
+}
+#jim {
+  top: calc(var(--extra) + 2 * var(--chapter));
 }
 .stage {
   position: sticky;
@@ -1263,7 +1272,7 @@ footer .ic {
     transition: none !important;
   }
   #inicio {
-    height: 218svh;
+    --chapter: 60svh;
     --extra: 118svh;
   }
 }

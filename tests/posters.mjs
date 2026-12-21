@@ -15,10 +15,11 @@ try {
       timeout: 15000,
     });
     await p.waitForTimeout(350);
-    if (!lang) await p.screenshot({ path: "public/preview.jpg", quality: 92 });
+    if (!lang && !process.env.PRODUCTS_ONLY)
+      await p.screenshot({ path: "public/preview.jpg", quality: 92 });
     await p.addStyleTag({
       content:
-        "#hero,#draft,#eleva,.ruler,#scale,#mast{visibility:hidden!important}html,body{scrollbar-width:none}",
+        "#hero,#draft,#eleva,#products,.ruler,#scale,#mast{visibility:hidden!important}html,body{scrollbar-width:none}",
     });
     const capture = await p.context().newCDPSession(p);
     for (const [width, height, suffix] of [
@@ -27,24 +28,22 @@ try {
     ]) {
       await p.setViewportSize({ width, height });
       await p.waitForTimeout(300);
-      for (const [name, t] of [
-        ["intro", 0],
-        ["onda", 0.5],
-        ["eleva", 1],
+      for (const [name, anchor] of [
+        ["intro", "inicio"],
+        ["onda", "onda"],
+        ["eleva", "projetos"],
+        ["infinitepay", "cloudwalk"],
+        ["jim", "jim"],
       ]) {
-        if (lang && name === "intro") continue;
+        if (lang && !["onda", "eleva"].includes(name)) continue;
+        if (process.env.PRODUCTS_ONLY && !["jim", "infinitepay"].includes(name))
+          continue;
         await p.evaluate(
-          (t) =>
-            scrollTo({
-              top:
-                t *
-                (document.querySelector("#inicio").offsetHeight -
-                  document.querySelector(".stage").clientHeight),
-              behavior: "instant",
-            }),
-          t,
+          (id) =>
+            document.getElementById(id).scrollIntoView({ behavior: "instant" }),
+          anchor,
         );
-        await p.waitForTimeout(600);
+        await p.waitForTimeout(900);
         const shot = await capture.send("Page.captureScreenshot", {
           format: "webp",
           quality: 91,

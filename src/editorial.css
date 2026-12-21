@@ -75,32 +75,6 @@
   width: 44px;
   height: 44px;
 }
-#cloudwalk {
-  background: #f8f5f0;
-}
-#cloudwalk .lead {
-  grid-template-columns: 1.18fr 1fr;
-  align-items: center;
-  padding: 4.3vw 0;
-}
-#cloudwalk h2 {
-  font-size: 7.8vw;
-  margin-bottom: 0.23em;
-}
-#cloudwalk .lead small {
-  color: #584739;
-  letter-spacing: 0;
-}
-.showcases {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.2vw;
-}
-.story {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
 .cover {
   overflow: hidden;
   border-radius: clamp(10px, 1vw, 24px);
@@ -116,31 +90,11 @@
   height: 100%;
   transition: transform 0.7s cubic-bezier(0.16, 0.74, 0.2, 1);
 }
-.story:hover .cover img,
-.story:focus-visible .cover img {
-  transform: scale(1.055);
-}
-.story-name {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin: 1.8vw 0 1vw;
-  font-size: clamp(32px, 3.8vw, 92px);
-}
-.story-name h3 {
-  font-size: inherit;
-}
-.story-name span,
 .making h3 span {
   color: var(--orange);
   font-size: 0.78em;
   transition: transform 0.3s;
 }
-.story:hover .story-name span {
-  transform: translate(10%, -10%);
-}
-.story p,
 .making p {
   font:
     445 clamp(17px, 1.46vw, 28px)/1.45 DM,
@@ -148,13 +102,6 @@
   letter-spacing: -0.02em;
   max-width: 50ch;
   color: #453c35;
-}
-.story p {
-  margin-bottom: 1em;
-}
-.story .under {
-  margin-top: auto;
-  padding-block: 0.35em;
 }
 .works article {
   display: flex;
@@ -280,8 +227,7 @@
   flex: 1;
 }
 .case header a:not(.language):hover,
-.case footer a:hover,
-.story:hover .under {
+.case footer a:hover {
   color: #b33100;
 }
 .case footer {
@@ -407,31 +353,11 @@
   :lang(en) .el-right h3 {
     font-size: min(5.8vw, 3.6svh);
   }
-  #cloudwalk .lead,
-  .showcases,
   .case-head,
   .case-body {
     grid-template-columns: 1fr;
     gap: 7vw;
     padding: 8vw 0;
-  }
-  #cloudwalk .lead {
-    padding-bottom: 0;
-  }
-  #cloudwalk h2 {
-    font-size: 14.7vw;
-  }
-  .story-name {
-    margin: 5vw 0 3vw;
-  }
-  .showcases {
-    gap: 10vw;
-  }
-  .story p {
-    font-size: 18px;
-  }
-  .story .under {
-    margin-top: 0;
   }
   .section .works {
     gap: 9vw;
@@ -546,7 +472,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cover img,
-  .story-name span,
   .language:before {
     transition: none;
   }

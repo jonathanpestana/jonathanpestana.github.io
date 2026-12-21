@@ -123,10 +123,7 @@ async function test(width, height, disable = false, reduce = false) {
       () =>
         location.hash === "#onda" &&
         Math.abs(
-          scrollY /
-            (document.querySelector("#inicio").offsetHeight -
-              document.querySelector(".stage").clientHeight) -
-            0.5,
+          scrollY / document.querySelector("#projetos").offsetTop - 0.5,
         ) < 0.002,
     );
     await p.waitForTimeout(490);

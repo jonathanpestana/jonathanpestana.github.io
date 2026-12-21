@@ -31,10 +31,7 @@ try {
       await p.evaluate(
         (t) =>
           scrollTo({
-            top:
-              t *
-              (document.querySelector("#inicio").offsetHeight -
-                document.querySelector(".stage").clientHeight),
+            top: t * document.querySelector("#projetos").offsetTop,
             behavior: "instant",
           }),
         t,

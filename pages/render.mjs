@@ -75,7 +75,9 @@ for (const en of [false, true]) {
       ? id === "jp-os"
         ? "inicio"
         : "laboratorio"
-      : "cloudwalk";
+      : id === "jim"
+        ? "jim"
+        : "cloudwalk";
     const desc = pick(intro);
     const action = demo
       ? `<a class="primary" href="${base}?app=${demo}#${origin}">${id === "jp-os" ? tr("Abrir JP OS", "Open JP OS") : tr("Experimentar prévia", "Try the demo")} ↗</a>`

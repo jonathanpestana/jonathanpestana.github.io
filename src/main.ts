@@ -1,5 +1,6 @@
 import "./os.css";
 import "./editorial.css";
+import "./products.css";
 import "./os";
 import { initStory } from "./story";
 import { details } from "./details";
@@ -13,6 +14,7 @@ const destinations = [
   "contato",
   "trajetoria",
   "laboratorio",
+  "jim",
   "cloudwalk",
   "projetos",
   "onda",
