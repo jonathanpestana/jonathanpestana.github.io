@@ -167,7 +167,7 @@ async function test(width, height, disable = false, reduce = false) {
     await click(".mail button");
     assert.equal(
       await p.evaluate(() => navigator.clipboard.readText()),
-      "jhoo.alves@hotmail.com",
+      "jonpestana.dev@gmail.com",
     );
     await click("footer a");
     await p.waitForFunction(() => scrollY === 0);

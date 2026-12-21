@@ -3,7 +3,7 @@ import { surface, wallpaper } from "./graphics";
 
 const os = document.querySelector<HTMLDialogElement>("#os")!,
   ui = document.getElementById("ui")!;
-const mail = "jhoo.alves@hotmail.com";
+const mail = "jonpestana.dev@gmail.com";
 const names = {
   home: "JP OS",
   eleva: "Eleva Finance",
