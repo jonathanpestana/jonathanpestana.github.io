@@ -309,38 +309,59 @@ export function initStory() {
     prev = -1;
     update();
   }
+  let generation = 0;
+  let suspended: typeof paint;
   function lose() {
+    generation++;
     paint = undefined;
     canvas.hidden = true;
     layout();
   }
   async function load() {
+    const id = ++generation;
     try {
-      if (
-        !canvas.getContext("webgl2", {
+      const gl =
+        canvas.getContext("webgl2", {
           antialias: true,
           alpha: true,
           powerPreference: "high-performance",
-        })
-      )
-        return;
+        }) ||
+        canvas.getContext("webgl2", { alpha: true, antialias: true }) ||
+        canvas.getContext("webgl2", { alpha: true, antialias: false });
+      if (!gl) throw new Error("WebGL 2 unavailable");
       const module = await import("./stage");
-      paint = await module.makeStage(canvas, () => {
+      if (id !== generation || gl.isContextLost()) return;
+      const draw = await module.makeStage(canvas, () => {
         prevChapter = -1;
         schedule();
       });
+      if (id !== generation || gl.isContextLost()) return;
+      paint = draw;
       canvas.hidden = false;
       layout();
     } catch (e) {
+      if (id !== generation) return;
       console.warn("Usando os quadros estáticos.", e);
       lose();
     }
   }
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
+    suspended = paint;
     lose();
   });
-  canvas.addEventListener("webglcontextrestored", load);
+  canvas.addEventListener("webglcontextrestored", () => {
+    // Three.js restores its renderer during the same event. Reuse the scene.
+    const id = generation;
+    requestAnimationFrame(() => {
+      if (id !== generation) return;
+      if (!suspended) return void load();
+      paint = suspended;
+      suspended = undefined;
+      canvas.hidden = false;
+      layout();
+    });
+  });
   new ResizeObserver(layout).observe(stage);
   reduce.addEventListener("change", () => setMotion(reduce.matches));
   window.addEventListener("scroll", schedule, { passive: true });
