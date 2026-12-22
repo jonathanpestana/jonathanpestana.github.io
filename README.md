@@ -4,7 +4,7 @@
 
 An interactive portfolio in Brazilian Portuguese and English. The Industrial Premium design uses a fixed light palette on every device. Native scrolling moves the JP01 phone between the opening scene, a technical drawing and the Eleva Finance demo.
 
-The phone frame is modeled in Blender. Three.js renders the device and light filaments on demand. Visitors with reduced motion or without WebGL 2 can explore the same projects through static scenes and HTML controls. The demos use fictional data.
+The phone frame is modeled in Blender. Three.js renders the device and light filaments on demand. Animations run regardless of the system motion preference. Visitors without WebGL 2 can explore the same projects through static scenes and HTML controls. The demos use fictional data.
 
 ## Development
 

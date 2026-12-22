@@ -527,7 +527,6 @@ function openApp(app: App, focus?: string) {
     const from = device.getBoundingClientRect();
     os.showModal();
     if (
-      !matchMedia("(prefers-reduced-motion:reduce)").matches &&
       from.height > 0 &&
       from.top > 0 &&
       from.top < innerHeight * 0.5 &&

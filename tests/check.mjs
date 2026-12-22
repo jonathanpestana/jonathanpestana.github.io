@@ -58,30 +58,24 @@ async function test(width, height, disable = false, reduce = false) {
         () => document.querySelector("#flat-art").naturalWidth > 0,
       );
     const click = (s) => p.locator(s).click();
-    assert.equal(await p.locator("#motion").isVisible(), reduce);
+    assert.equal(await p.locator("#motion").count(), 0);
     if (width === 1440) {
       await p.waitForFunction(() => window.draws > 0);
       await p.emulateMedia({ reducedMotion: "reduce" });
-      await p.locator("#motion").waitFor();
+      const count = await p.evaluate(() => window.draws);
+      await p.mouse.move(1130, 400);
+      await p.waitForFunction((n) => window.draws > n, count);
       await p.evaluate(() => {
         const top = document.querySelector("#projetos").offsetTop * 0.1;
         scrollTo({ top, behavior: "instant" });
       });
-      const angle = () =>
-        p
-          .locator("#shadow")
-          .evaluate((el) => el.style.getPropertyValue("--angle"));
-      assert.equal(await angle(), "6deg");
-      const count = await p.evaluate(() => window.draws);
-      await click("#motion");
-      await p.waitForFunction((n) => window.draws > n, count);
-      const tilt = parseFloat(await angle());
-      assert(tilt > 0 && tilt < 6, "Expected an intermediate 3D frame");
-      await click("#motion");
-      assert.equal(await angle(), "6deg");
+      await p.waitForFunction(() => {
+        const style = document.querySelector("#shadow").style;
+        const angle = parseFloat(style.getPropertyValue("--angle"));
+        return angle > 0 && angle < 6;
+      });
       await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       await p.emulateMedia({ reducedMotion: "no-preference" });
-      await p.locator("#motion").waitFor({ state: "hidden" });
     }
     const snap = async () => {
       assert(

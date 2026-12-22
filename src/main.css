@@ -563,29 +563,6 @@ small,
   font-size: 1.4em;
   transition: transform 0.22s;
 }
-#motion {
-  visibility: visible;
-  pointer-events: auto;
-  font-size: clamp(12px, 0.84vw, 16px);
-  letter-spacing: normal;
-  min-height: 34px;
-  padding: 0 0.8em;
-  background: var(--paper);
-  border: 1px solid currentColor;
-  border-radius: 2em;
-}
-#motion::before {
-  content: "";
-  display: inline-block;
-  width: 0.55em;
-  height: 0.55em;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  margin-right: 0.5em;
-}
-#motion[aria-pressed="true"]::before {
-  background: var(--orange);
-}
 .ruler a:hover {
   transform: translateY(4px);
 }
@@ -1284,21 +1261,6 @@ footer .ic {
     display: block;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root:not(:has(#motion[aria-pressed="true"])) {
-    scroll-behavior: auto;
-  }
-  *,
-  *:before,
-  *:after {
-    animation: none !important;
-    transition: none !important;
-  }
-  #inicio {
-    --chapter: 60svh;
-    --extra: 118svh;
-  }
-}
 #hit.end {
   left: 39%;
   top: 12%;
@@ -1425,22 +1387,20 @@ footer .ic {
     display: block;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .project:hover .art .columns i {
-    animation: grow 0.7s ease both;
-    transform-origin: bottom;
+.project:hover .art .columns i {
+  animation: grow 0.7s ease both;
+  transform-origin: bottom;
+}
+@keyframes grow {
+  from {
+    scale: 1 0.77;
   }
-  @keyframes grow {
-    from {
-      scale: 1 0.77;
-    }
-    to {
-      scale: 1 1;
-    }
+  to {
+    scale: 1 1;
   }
-  .timeline details:not(:first-of-type)[open] p {
-    animation: enter 0.32s;
-  }
+}
+.timeline details:not(:first-of-type)[open] p {
+  animation: enter 0.32s;
 }
 @media (max-width: 720px) and (min-aspect-ratio: 11/10) and (min-height: 551px) {
   #hero {
@@ -1464,11 +1424,6 @@ footer .ic {
   object-fit: fill;
   display: block;
   max-width: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-  #mast.solid {
-    backdrop-filter: none;
-  }
 }
 @media (min-aspect-ratio: 11/10) and (max-width: 720px) and (min-height: 551px) {
   #hero {
@@ -1503,41 +1458,39 @@ footer .ic {
     display: none;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #signature.entered path {
-    animation: trace 1.4s cubic-bezier(0.26, 0.62, 0.14, 1)
-      calc(var(--index) * 7ms) both;
-    stroke-dasharray: 1 1;
+#signature.entered path {
+  animation: trace 1.4s cubic-bezier(0.26, 0.62, 0.14, 1)
+    calc(var(--index) * 7ms) both;
+  stroke-dasharray: 1 1;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
   }
-  @keyframes trace {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
+  to {
+    stroke-dashoffset: 0;
   }
-  @keyframes reveal {
-    from {
-      opacity: 0.12;
-      translate: 0 28px;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.12;
+    translate: 0 28px;
   }
-  .project.entered,
-  .timeline article.entered,
-  .facts.entered {
-    animation: reveal 0.6s cubic-bezier(0.18, 0.72, 0.24, 1) both;
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
-  .project.entered:nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .project.entered:nth-child(3) {
-    animation-delay: 0.16s;
-  }
+}
+.project.entered,
+.timeline article.entered,
+.facts.entered {
+  animation: reveal 0.6s cubic-bezier(0.18, 0.72, 0.24, 1) both;
+}
+.project.entered:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.project.entered:nth-child(3) {
+  animation-delay: 0.16s;
 }
 @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 11/10) {
   #hero {

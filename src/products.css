@@ -207,8 +207,3 @@
     min-height: 36px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .product-switch a:after {
-    transition: none;
-  }
-}
