@@ -552,26 +552,24 @@ html:has(#os[open]) {
 .device {
   isolation: isolate;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .appgrid button {
-    animation: open-tile 0.37s cubic-bezier(0.16, 0.72, 0.21, 1) 0.04s backwards;
+.appgrid button {
+  animation: open-tile 0.37s cubic-bezier(0.16, 0.72, 0.21, 1) 0.04s backwards;
+}
+.appgrid button:nth-child(n + 4) {
+  animation-delay: 0.09s;
+}
+@keyframes open-tile {
+  from {
+    transform: scale(0.9) translateY(8%);
+    opacity: 0;
   }
-  .appgrid button:nth-child(n + 4) {
-    animation-delay: 0.09s;
-  }
-  @keyframes open-tile {
-    from {
-      transform: scale(0.9) translateY(8%);
-      opacity: 0;
-    }
-  }
-  .bars i {
-    animation: bar-in 0.36s cubic-bezier(0.16, 0.72, 0.21, 1);
-    transform-origin: bottom;
-  }
-  @keyframes bar-in {
-    from {
-      transform: scaleY(0.48);
-    }
+}
+.bars i {
+  animation: bar-in 0.36s cubic-bezier(0.16, 0.72, 0.21, 1);
+  transform-origin: bottom;
+}
+@keyframes bar-in {
+  from {
+    transform: scaleY(0.48);
   }
 }

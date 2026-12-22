@@ -37,6 +37,19 @@ async function test(width, height, disable = false, reduce = false) {
         },
       }),
     );
+    if (width === 1440) {
+      await p.addInitScript(() => {
+        window.draws = 0;
+        const gl = WebGL2RenderingContext.prototype;
+        for (const method of ["drawElements", "drawArrays"]) {
+          const draw = gl[method];
+          gl[method] = function (...args) {
+            if (this.canvas.id === "web") window.draws++;
+            return draw.apply(this, args);
+          };
+        }
+      });
+    }
     await p.goto(root);
     if (!disable)
       await p.waitForSelector("#flat[hidden]", { state: "attached" });
@@ -45,6 +58,25 @@ async function test(width, height, disable = false, reduce = false) {
         () => document.querySelector("#flat-art").naturalWidth > 0,
       );
     const click = (s) => p.locator(s).click();
+    assert.equal(await p.locator("#motion").count(), 0);
+    if (width === 1440) {
+      await p.waitForFunction(() => window.draws > 0);
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      const count = await p.evaluate(() => window.draws);
+      await p.mouse.move(1130, 400);
+      await p.waitForFunction((n) => window.draws > n, count);
+      await p.evaluate(() => {
+        const top = document.querySelector("#projetos").offsetTop * 0.1;
+        scrollTo({ top, behavior: "instant" });
+      });
+      await p.waitForFunction(() => {
+        const style = document.querySelector("#shadow").style;
+        const angle = parseFloat(style.getPropertyValue("--angle"));
+        return angle > 0 && angle < 6;
+      });
+      await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+    }
     const snap = async () => {
       assert(
         await p.evaluate(

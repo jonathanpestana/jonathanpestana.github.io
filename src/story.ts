@@ -24,8 +24,7 @@ export function initStory() {
     pic = $<HTMLImageElement>("flat-art"),
     canvas = $<HTMLCanvasElement>("web");
   const small = matchMedia("(max-aspect-ratio:11/10), (max-width:720px)"),
-    landscape = matchMedia("(max-height:550px) and (orientation:landscape)"),
-    reduce = matchMedia("(prefers-reduced-motion:reduce)");
+    landscape = matchMedia("(max-height:550px) and (orientation:landscape)");
   let w = 1,
     h = 1,
     len = 1,
@@ -47,7 +46,7 @@ export function initStory() {
     schedule();
   }
   hit.onpointermove = (e) => {
-    if (mobile || e.pointerType !== "mouse" || reduce.matches) return;
+    if (mobile || e.pointerType !== "mouse") return;
     const b = hit.getBoundingClientRect();
     aimX = ((e.clientX - b.left) / b.width - 0.5) * 0.16;
     aimY = ((e.clientY - b.top) / b.height - 0.5) * 0.12;
@@ -77,11 +76,16 @@ export function initStory() {
   header.addEventListener("focusout", (e) => {
     if (e.relatedTarget && !header.contains(e.relatedTarget as Node)) toggle();
   });
+  let cover: HTMLImageElement | undefined;
+  function clearCover() {
+    cover?.remove();
+    cover = undefined;
+  }
   function update() {
     pending = false;
     const off = scrollY - start;
     const travel = Math.min(2, Math.max(0, (off - len) / step));
-    const still = reduce.matches || !paint;
+    const still = !paint;
     // Always finish a screen change, even when the wheel stops between anchors.
     // A reversed scroll can turn the same animation around mid-flight.
     const target = Math.round(travel);
@@ -100,7 +104,6 @@ export function initStory() {
     if (
       prev >= 0 &&
       paint &&
-      !reduce.matches &&
       off >= 0 &&
       off <= len &&
       Math.abs(t0 - prev) < 0.175 &&
@@ -142,7 +145,7 @@ export function initStory() {
     prev = t;
     const f = frame(t, w, h, mobile);
     const { move, zoom } = f;
-    if (!mobile && !reduce.matches) {
+    if (!mobile) {
       const weight = 1 - move + 0.65 * zoom;
       f.yaw += weight * tiltX;
       f.pitch += weight * tiltY;
@@ -229,6 +232,7 @@ export function initStory() {
     next.setAttribute("aria-label", label);
     const ruler = next.parentElement!;
     ruler.classList.toggle("in-transit", transit);
+    if (paint) clearCover();
     if (paint) {
       paint(f, chapter);
       flat.hidden = true;
@@ -251,8 +255,28 @@ export function initStory() {
         (mobile ? "-m" : "") +
         ".webp";
       if (pic.hasAttribute("srcset") || pic.getAttribute("src") !== url) {
+        if (pic.complete && pic.naturalWidth) {
+          clearCover();
+          cover = new Image();
+          cover.alt = "";
+          cover.src = pic.currentSrc;
+          cover.style.cssText =
+            "position:absolute;inset:0;width:100%;height:100%";
+          flat.append(cover);
+        }
         pic.src = url;
         pic.removeAttribute("srcset");
+        const layer = cover;
+        if (layer) {
+          const reveal = () => {
+            if (cover !== layer || pic.getAttribute("src") !== url) return;
+            const fade = layer.animate({ opacity: [1, 0] }, 240);
+            fade.onfinish = () => {
+              if (cover === layer) clearCover();
+            };
+          };
+          pic.decode().then(reveal, reveal);
+        }
       }
       flat.dataset.scene = name;
     }
@@ -292,40 +316,60 @@ export function initStory() {
     prev = -1;
     update();
   }
+  let generation = 0;
+  let suspended: typeof paint;
   function lose() {
+    generation++;
     paint = undefined;
     canvas.hidden = true;
     layout();
   }
   async function load() {
+    const id = ++generation;
     try {
-      if (
-        !canvas.getContext("webgl2", {
+      const gl =
+        canvas.getContext("webgl2", {
           antialias: true,
           alpha: true,
           powerPreference: "high-performance",
-        })
-      )
-        return;
+        }) ||
+        canvas.getContext("webgl2", { alpha: true, antialias: true }) ||
+        canvas.getContext("webgl2", { alpha: true, antialias: false });
+      if (!gl) throw new Error("WebGL 2 unavailable");
       const module = await import("./stage");
-      paint = await module.makeStage(canvas, () => {
+      if (id !== generation || gl.isContextLost()) return;
+      const draw = await module.makeStage(canvas, () => {
         prevChapter = -1;
         schedule();
       });
+      if (id !== generation || gl.isContextLost()) return;
+      paint = draw;
       canvas.hidden = false;
       layout();
     } catch (e) {
+      if (id !== generation) return;
       console.warn("Usando os quadros estáticos.", e);
       lose();
     }
   }
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
+    suspended = paint;
     lose();
   });
-  canvas.addEventListener("webglcontextrestored", load);
+  canvas.addEventListener("webglcontextrestored", () => {
+    // Three.js restores its renderer during the same event. Reuse the scene.
+    const id = generation;
+    requestAnimationFrame(() => {
+      if (id !== generation) return;
+      if (!suspended) return void load();
+      paint = suspended;
+      suspended = undefined;
+      canvas.hidden = false;
+      layout();
+    });
+  });
   new ResizeObserver(layout).observe(stage);
-  reduce.addEventListener("change", layout);
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", layout);
   window.addEventListener("pageshow", (event) => {

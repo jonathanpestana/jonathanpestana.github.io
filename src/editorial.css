@@ -469,12 +469,6 @@
     font-size: 3.8vw;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cover img,
-  .language:before {
-    transition: none;
-  }
-}
 @media (max-height: 650px) and (orientation: portrait) {
   #hero h1 {
     font-size: 7.9svh;
