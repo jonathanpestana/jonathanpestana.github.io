@@ -564,6 +564,8 @@ small,
   transition: transform 0.22s;
 }
 #motion {
+  visibility: visible;
+  pointer-events: auto;
   font-size: clamp(12px, 0.84vw, 16px);
   letter-spacing: normal;
   min-height: 34px;
