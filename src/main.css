@@ -563,6 +563,27 @@ small,
   font-size: 1.4em;
   transition: transform 0.22s;
 }
+#motion {
+  font-size: clamp(12px, 0.84vw, 16px);
+  letter-spacing: normal;
+  min-height: 34px;
+  padding: 0 0.8em;
+  background: var(--paper);
+  border: 1px solid currentColor;
+  border-radius: 2em;
+}
+#motion::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  margin-right: 0.5em;
+}
+#motion[aria-pressed="true"]::before {
+  background: var(--orange);
+}
 .ruler a:hover {
   transform: translateY(4px);
 }
@@ -1262,7 +1283,7 @@ footer .ic {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root:not(:has(#motion[aria-pressed="true"])) {
     scroll-behavior: auto;
   }
   *,
