@@ -37,6 +37,19 @@ async function test(width, height, disable = false, reduce = false) {
         },
       }),
     );
+    if (width === 1440) {
+      await p.addInitScript(() => {
+        window.draws = 0;
+        const gl = WebGL2RenderingContext.prototype;
+        for (const method of ["drawElements", "drawArrays"]) {
+          const draw = gl[method];
+          gl[method] = function (...args) {
+            if (this.canvas.id === "web") window.draws++;
+            return draw.apply(this, args);
+          };
+        }
+      });
+    }
     await p.goto(root);
     if (!disable)
       await p.waitForSelector("#flat[hidden]", { state: "attached" });
@@ -45,6 +58,31 @@ async function test(width, height, disable = false, reduce = false) {
         () => document.querySelector("#flat-art").naturalWidth > 0,
       );
     const click = (s) => p.locator(s).click();
+    assert.equal(await p.locator("#motion").isVisible(), reduce);
+    if (width === 1440) {
+      await p.waitForFunction(() => window.draws > 0);
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.locator("#motion").waitFor();
+      await p.evaluate(() => {
+        const top = document.querySelector("#projetos").offsetTop * 0.1;
+        scrollTo({ top, behavior: "instant" });
+      });
+      const angle = () =>
+        p
+          .locator("#shadow")
+          .evaluate((el) => el.style.getPropertyValue("--angle"));
+      assert.equal(await angle(), "6deg");
+      const count = await p.evaluate(() => window.draws);
+      await click("#motion");
+      await p.waitForFunction((n) => window.draws > n, count);
+      const tilt = parseFloat(await angle());
+      assert(tilt > 0 && tilt < 6, "Expected an intermediate 3D frame");
+      await click("#motion");
+      assert.equal(await angle(), "6deg");
+      await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+      await p.locator("#motion").waitFor({ state: "hidden" });
+    }
     const snap = async () => {
       assert(
         await p.evaluate(
