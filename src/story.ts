@@ -94,6 +94,11 @@ export function initStory() {
   header.addEventListener("focusout", (e) => {
     if (e.relatedTarget && !header.contains(e.relatedTarget as Node)) toggle();
   });
+  let cover: HTMLImageElement | undefined;
+  function clearCover() {
+    cover?.remove();
+    cover = undefined;
+  }
   function update() {
     pending = false;
     const off = scrollY - start;
@@ -246,6 +251,7 @@ export function initStory() {
     next.setAttribute("aria-label", label);
     const ruler = next.parentElement!;
     ruler.classList.toggle("in-transit", transit);
+    if (paint || reduced) clearCover();
     if (paint) {
       paint(f, chapter);
       flat.hidden = true;
@@ -268,8 +274,28 @@ export function initStory() {
         (mobile ? "-m" : "") +
         ".webp";
       if (pic.hasAttribute("srcset") || pic.getAttribute("src") !== url) {
+        if (!reduced && pic.complete && pic.naturalWidth) {
+          clearCover();
+          cover = new Image();
+          cover.alt = "";
+          cover.src = pic.currentSrc;
+          cover.style.cssText =
+            "position:absolute;inset:0;width:100%;height:100%";
+          flat.append(cover);
+        }
         pic.src = url;
         pic.removeAttribute("srcset");
+        const layer = cover;
+        if (layer) {
+          const reveal = () => {
+            if (cover !== layer || pic.getAttribute("src") !== url) return;
+            const fade = layer.animate({ opacity: [1, 0] }, 240);
+            fade.onfinish = () => {
+              if (cover === layer) clearCover();
+            };
+          };
+          pic.decode().then(reveal, reveal);
+        }
       }
       flat.dataset.scene = name;
     }
