@@ -26,6 +26,23 @@ export function initStory() {
   const small = matchMedia("(max-aspect-ratio:11/10), (max-width:720px)"),
     landscape = matchMedia("(max-height:550px) and (orientation:landscape)"),
     reduce = matchMedia("(prefers-reduced-motion:reduce)");
+  // A page-local choice keeps the system preference intact on future visits.
+  let reduced = reduce.matches;
+  const motion = document.createElement("button");
+  motion.id = "motion";
+  motion.type = "button";
+  motion.hidden = !reduce.matches;
+  motion.textContent = local("Animações", "Animations");
+  motion.setAttribute("aria-pressed", "false");
+  next.before(motion);
+  function setMotion(limit: boolean) {
+    reduced = limit;
+    motion.hidden = !reduce.matches;
+    motion.setAttribute("aria-pressed", String(!limit));
+    if (limit) tiltX = tiltY = aimX = aimY = 0;
+    layout();
+  }
+  motion.onclick = () => setMotion(!reduced);
   let w = 1,
     h = 1,
     len = 1,
@@ -47,7 +64,7 @@ export function initStory() {
     schedule();
   }
   hit.onpointermove = (e) => {
-    if (mobile || e.pointerType !== "mouse" || reduce.matches) return;
+    if (mobile || e.pointerType !== "mouse" || reduced) return;
     const b = hit.getBoundingClientRect();
     aimX = ((e.clientX - b.left) / b.width - 0.5) * 0.16;
     aimY = ((e.clientY - b.top) / b.height - 0.5) * 0.12;
@@ -81,7 +98,7 @@ export function initStory() {
     pending = false;
     const off = scrollY - start;
     const travel = Math.min(2, Math.max(0, (off - len) / step));
-    const still = reduce.matches || !paint;
+    const still = reduced || !paint;
     // Always finish a screen change, even when the wheel stops between anchors.
     // A reversed scroll can turn the same animation around mid-flight.
     const target = Math.round(travel);
@@ -100,7 +117,7 @@ export function initStory() {
     if (
       prev >= 0 &&
       paint &&
-      !reduce.matches &&
+      !reduced &&
       off >= 0 &&
       off <= len &&
       Math.abs(t0 - prev) < 0.175 &&
@@ -142,7 +159,7 @@ export function initStory() {
     prev = t;
     const f = frame(t, w, h, mobile);
     const { move, zoom } = f;
-    if (!mobile && !reduce.matches) {
+    if (!mobile && !reduced) {
       const weight = 1 - move + 0.65 * zoom;
       f.yaw += weight * tiltX;
       f.pitch += weight * tiltY;
@@ -325,7 +342,7 @@ export function initStory() {
   });
   canvas.addEventListener("webglcontextrestored", load);
   new ResizeObserver(layout).observe(stage);
-  reduce.addEventListener("change", layout);
+  reduce.addEventListener("change", () => setMotion(reduce.matches));
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", layout);
   window.addEventListener("pageshow", (event) => {
